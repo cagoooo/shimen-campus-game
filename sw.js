@@ -22,8 +22,11 @@ function files() {
   const now = Date.now();
   if (!manifest || now - manifestAt > 15000) {
     manifestAt = now;
-    manifest = fetch(new URL('version.json', scope()), { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : null).then(info => info && info.files ? info.files : null).catch(() => null);
+    manifest = Promise.race([
+      fetch(new URL('version.json', scope()), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null).then(info => info && info.files ? info.files : null).catch(() => null),
+      new Promise(resolve => setTimeout(() => resolve(null), 3000))
+    ]);
   }
   return manifest;
 }

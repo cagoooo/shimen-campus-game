@@ -9,14 +9,14 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.35.72｜導航箭頭會帶你走樓梯上到二、三樓教室門口；新增國樂室旁樓梯，大象溜滑梯改成照片中的方向">
+<meta name="whats-new" content="0.35.73｜改善校園載入等待與進度提示，版本資訊暫時連不上時仍可繼續載入">
 <meta name="description" content="走進方塊版石門國小，跟著心晴任務學習和同學好好相處、認識自己的性格，還能校園尋寶、導航到每間教室、自己蓋方塊。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.35.72" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.35.72" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.35.72" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.35.72" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.35.73" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.35.73" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.35.73" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.35.73" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -118,7 +118,7 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 <body>
 <canvas id="canvas" tabindex="0" aria-label="石門校園 3D 遊戲">您的瀏覽器不支援遊戲畫布，請使用新版 Chrome、Edge 或 Safari。</canvas>
 <main id="landing"><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.35.72" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><span class="pill">電腦・手機・平板都能玩</span></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.35.73" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><span class="pill">電腦・手機・平板都能玩</span></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -166,14 +166,14 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.35.72" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.35.73" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.35.72</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.35.73</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title">校園準備中</p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -398,16 +398,17 @@ const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 let cabinet=Promise.resolve();
 if('serviceWorker' in navigator){
  if(local&&!new URLSearchParams(location.search).has('sw'))navigator.serviceWorker.getRegistrations().then(list=>list.forEach(r=>r.unregister())).catch(()=>{});
- else if(location.protocol==='https:'||local)cabinet=Promise.race([
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.controller||new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))),
-  new Promise(resolve=>setTimeout(resolve,2000))]).catch(()=>{});
+ else if(location.protocol==='https:'||local){
+  const registered=navigator.serviceWorker.register('sw.js').catch(()=>null);
+  if(!navigator.serviceWorker.controller)cabinet=Promise.race([registered.then(()=>navigator.serviceWorker.controller||new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))),new Promise(resolve=>setTimeout(resolve,2000))]).catch(()=>{});
+ }
 }
 // Size hint and file list: version.json stores the estimated transfer (compressed engine + game data, plus music).
-const versionInfo=fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const versionInfo=Promise.race([fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),5000))]);
 const start=document.getElementById('start'),status=document.getElementById('status'),progress=document.getElementById('progress'),landing=document.getElementById('landing');
 const say=text=>{status.textContent=text};
 let downloadMB=0,loadMB=0,started=false,ready=false,launched=false,loaded=false,loading=null,stall=0;
-let t0=0,changed=0,last=-1,slow=false;
+let t0=0,changed=0,last=-1,slow=false,downloadFinished=false;
 const wait=s=>s<10?'不到 10 秒':s<60?'約剩 '+Math.max(10,Math.round(s/5)*5)+' 秒':'約剩 '+Math.round(s/60)+' 分鐘';
 // Progress counts the engine (wasm) and game data (pck); the music streams after the campus opens.
 config.onProgress=(current,total)=>{
@@ -415,7 +416,7 @@ config.onProgress=(current,total)=>{
  const now=performance.now(),f=Math.min(1,current/total);
  if(current!==last){last=current;changed=now;slow=false}
  progress.classList.remove('hidden');progress.value=f;
- if(f>=1){if(!launched)say('校園已經下載好了，按「開始校園冒險」就能進入。');return}
+ if(f>=1){downloadFinished=true;say('校園資料已下載，正在準備遊戲引擎…');return}
  const elapsed=(now-t0)/1000,eta=f>.03&&elapsed>2?elapsed*(1-f)/f:0;
  say((launched?'正在下載校園 ':'正在預先下載校園 ')+Math.round(f*100)+'%'+(loadMB?'・約 '+Math.round(f*loadMB)+'／'+loadMB+' MB':'')+(eta?'・'+wait(eta):''));
 };
@@ -477,13 +478,16 @@ const beginLoad=()=>{
  mark('下載');
  warmShaders();
  t0=changed=performance.now();progress.max=1;progress.value=0;
- stall=setInterval(()=>{if(!loaded&&!slow&&performance.now()-changed>20000){slow=true;say(status.textContent+'｜網路有點慢，可以稍候或改用 Wi-Fi')}},5000);
- loading=Promise.all([cabinet,versionInfo]).then(([,info])=>{
-  // ?v= keeps a browser from pairing this release with last release's data; the sizes keep the loading bar honest.
-  const sizes=engine.config.fileSizes,tag=release?'?v='+release:'',cubes=info&&info.files&&info.files['blocks.pck'];
+ stall=setInterval(()=>{if(!loaded&&!slow&&performance.now()-changed>20000){slow=true;say(downloadFinished?'正在準備遊戲引擎，第一次開啟可能需要多一點時間…':'校園資料仍在載入，請稍候；若長時間沒有進展，可檢查網路。')}},5000);
+ loading=cabinet.then(()=>{
+  // Start the engine and main pack while the version list is still arriving.
+  const sizes=engine.config.fileSizes,tag=release?'?v='+release:'';
   sizes[pack+tag]=sizes[pack];
   const files=[engine.init(exe),engine.preloadFile(pack+tag,pack)];
-  if(wantBlocks&&cubes){sizes['blocks.pck'+tag]=cubes.bytes;files.push(engine.preloadFile('blocks.pck'+tag,'blocks.pck').catch(()=>{}))}
+  if(wantBlocks){
+   sizes['blocks.pck'+tag]=16816284; // approximate size for progress; loading never waits for the version list
+   files.push(engine.preloadFile('blocks.pck'+tag,'blocks.pck'));
+  }
   return Promise.all(files);
  }).then(()=>{loaded=true;clearInterval(stall);if(!lite)cdVideo.preload='auto';preBoot()}); // the countdown video waits, so it does not slow the campus
  loading.catch(()=>clearInterval(stall));
@@ -571,7 +575,7 @@ start.onclick=async()=>{
  // Inside the tap, so that a phone in low power mode lets the video play later.
  cdVideo.play().then(()=>{if(!countdown.classList.contains('hidden'))return;cdVideo.pause();cdVideo.currentTime=0}).catch(()=>{});
  launched=true;start.disabled=true;progress.classList.remove('hidden');
- if(!loaded)say('正在下載校園…');
+ if(!loaded&&last<0)say('正在下載校園…');
  try{
   await beginLoad();
   progress.value=1;

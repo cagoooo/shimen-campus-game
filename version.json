@@ -1,8 +1,8 @@
 ﻿{
-    "version":  "0.35.72",
-    "download_bytes":  25182006,
-    "preload_bytes":  20062024,
-    "blocks_bytes":  14604053,
+    "version":  "0.35.73",
+    "download_bytes":  25182001,
+    "preload_bytes":  20062019,
+    "blocks_bytes":  14604052,
     "files":  {
                   "photos/gate.webp":  {
                                            "bytes":  187366,
@@ -13,8 +13,8 @@
                                               "sha256":  "f487560572c6cf47ece830eda4600491f211df8523443bf8c54fa45ff30d9aa1"
                                           },
                   "index.html":  {
-                                     "bytes":  64677,
-                                     "sha256":  "ff2ab6d693db040154078d2ba54cbd42233aca1971d721527333d217c3b830cd"
+                                     "bytes":  65537,
+                                     "sha256":  "dce938915e9b7c650a67987da13d108f07a7e9daf4b3e89135b6af57f0290b14"
                                  },
                   "audio/school-song.mp3":  {
                                                 "bytes":  4077334,
@@ -170,8 +170,8 @@
                                           "sha256":  "0057541baa301e6aefb41d795d8c04a07456c46e8fcf05d47aed9caba5dc8d98"
                                       },
                   "index.pck":  {
-                                    "sha256":  "8a01e5898cc64ad04148e2a94489260061606fb245fa7529d177f40b4d9891f1",
-                                    "gzip":  9878993,
+                                    "sha256":  "013446565b9e34a42f48303803fb0d0d7ca4fd8fc9f8236545a419e988b74e76",
+                                    "gzip":  9878988,
                                     "bytes":  11812352
                                 },
                   "apple-touch-icon.png":  {
@@ -211,12 +211,12 @@
                                                  "sha256":  "0be3b7897859444104d27b89d07d2619a78615344af6aa309d5edac0a38b2e5c"
                                              },
                   "shaders.json":  {
-                                       "bytes":  1515788,
-                                       "sha256":  "a13a44f2b0f3d15fdfd5188db0d80747ce34f8321cb485d3bfe5e3923f06d889"
+                                       "bytes":  1514931,
+                                       "sha256":  "40f1c4f2b0084fc6c1891024d21d3178a856988ca5c1f7ba9aa8145c568709bf"
                                    },
                   "blocks.pck":  {
-                                     "sha256":  "fe4c2fd53a90485c8848fd1c3d0078c5b3b1af119f932aa27a778d4893bf5492",
-                                     "gzip":  14604053,
+                                     "sha256":  "4d0580db0b3441d672750d73197c6f8b5049309b40a8584168901c1e717eebcf",
+                                     "gzip":  14604052,
                                      "bytes":  16816284
                                  },
                   "index.js":  {
@@ -249,8 +249,8 @@
                                                    "sha256":  "68d381cab3ef34f581b23320cbd976905af9f9ca630f13399b0d656b3b02b6dc"
                                                },
                   "sw.js":  {
-                                "bytes":  4535,
-                                "sha256":  "d5587f28f398a9dcb339ab1edd5180cc12c9ecfdac24437dd57693dd08c008c0"
+                                "bytes":  4725,
+                                "sha256":  "6077e98537827ae68fb928e0a761bca73f11a12944dbf1a4508b12c3ad0f1d43"
                             },
                   "icon-512.png":  {
                                        "bytes":  7101,
