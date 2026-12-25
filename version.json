@@ -1,20 +1,20 @@
 ﻿{
-    "version":  "0.35.74",
-    "download_bytes":  25216836,
-    "preload_bytes":  20096854,
-    "blocks_bytes":  14604053,
+    "version":  "0.36.0",
+    "download_bytes":  25268162,
+    "preload_bytes":  20148180,
+    "blocks_bytes":  14604047,
     "files":  {
                   "photos/gate.webp":  {
                                            "bytes":  187366,
                                            "sha256":  "e861c22539ffa803322dfc85aab1e2b286c47e10580ee5bc5ec009645b71b9c1"
                                        },
                   "landing-title.woff2":  {
-                                              "bytes":  22628,
-                                              "sha256":  "f487560572c6cf47ece830eda4600491f211df8523443bf8c54fa45ff30d9aa1"
+                                              "bytes":  25392,
+                                              "sha256":  "84f6d39d01906cd2da16973a0f2c1f45b50716b93e2a8bf0e157171420665bc4"
                                           },
                   "index.html":  {
-                                     "bytes":  64871,
-                                     "sha256":  "5b9263ba5f7ff920146ad33f118e2207a4339b0cdb97dbc63f8e7bd8a7456dc0"
+                                     "bytes":  69258,
+                                     "sha256":  "0f62b59fb13dff8c425184da0f08fc0af7a402d5490dbf154ec9fff4f4a54bef"
                                  },
                   "audio/school-song.mp3":  {
                                                 "bytes":  4077334,
@@ -89,10 +89,10 @@
                                                  "bytes":  7298,
                                                  "sha256":  "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
                                              },
-                  "murals/hippo.webp":  {
-                                            "bytes":  20360,
-                                            "sha256":  "b7b10a20e28d2ae08e06b2eae19a91c0999b98a83a60e65a2076abb1b5c52baa"
-                                        },
+                  "audio/christmas.mp3":  {
+                                              "bytes":  1607096,
+                                              "sha256":  "2722014dfa609b578c06d07240730e43c148f245fb33568122959a8b00ea4e16"
+                                          },
                   "favicon.ico":  {
                                       "bytes":  9538,
                                       "sha256":  "153c162b661d87f13cc51770b86ca45c20cd1632d5876a7bc9c37e031adb693c"
@@ -117,14 +117,14 @@
                                               "bytes":  658238,
                                               "sha256":  "f5693f1b66da05520bf1dbf2553a333e959553884cf2273a6f960e59554130b3"
                                           },
-                  "og-campus-v0264.png":  {
-                                              "bytes":  1260458,
-                                              "sha256":  "a5dee137f56016f9fcdf7ea7f2603faabc221e0fb283d1655563091b92892995"
-                                          },
                   "photos/spider_stage.webp":  {
                                                    "bytes":  166078,
                                                    "sha256":  "a91598c0dfb189dc6c8d6b34a86aa2e89088600aa12c06da793f00f22a3a7909"
                                                },
+                  "murals/hippo.webp":  {
+                                            "bytes":  20360,
+                                            "sha256":  "b7b10a20e28d2ae08e06b2eae19a91c0999b98a83a60e65a2076abb1b5c52baa"
+                                        },
                   "photos/courtyard_arch.webp":  {
                                                      "bytes":  107234,
                                                      "sha256":  "a35b0d111c177bcba843d31c9e6b2f5d2023d55a7ea74dd113dc28054481cbcf"
@@ -166,13 +166,13 @@
                                                  "sha256":  "d7fcd4f8f3ba63f9aa567e69025489e58493eaaed0264f635f96220e5456789d"
                                              },
                   "campus-audio.js":  {
-                                          "bytes":  9991,
-                                          "sha256":  "0057541baa301e6aefb41d795d8c04a07456c46e8fcf05d47aed9caba5dc8d98"
+                                          "bytes":  10032,
+                                          "sha256":  "7ad18d1430394810afe2eb68d584e0f4e5d34137db5b87702b2cd1857fb66ee8"
                                       },
                   "index.pck":  {
-                                    "sha256":  "413b96a5c1f18ca216adc47d976a20647a20330bd8bb079dc874dc5bd25f53fe",
-                                    "gzip":  9913823,
-                                    "bytes":  11847556
+                                    "sha256":  "8fb6232aa2128db7b94dbf0f156a46645d989eb245da84e2c7445a18d7a1555f",
+                                    "gzip":  9965149,
+                                    "bytes":  11900324
                                 },
                   "apple-touch-icon.png":  {
                                                "bytes":  10854,
@@ -211,12 +211,12 @@
                                                  "sha256":  "0be3b7897859444104d27b89d07d2619a78615344af6aa309d5edac0a38b2e5c"
                                              },
                   "shaders.json":  {
-                                       "bytes":  1514931,
-                                       "sha256":  "54eede6a83b141c302a04194cb00a1d175d6c1e644d1cba9063d78b679116a99"
+                                       "bytes":  1518328,
+                                       "sha256":  "0a7c9a95e0bccb30c3fff48b3698fbe2b3d8f9cd1f1d792e10d6c5b65251e215"
                                    },
                   "blocks.pck":  {
-                                     "sha256":  "d4298138c17ec22edc1eabfd3421028ace41e50d29e77d68905df1d80711b034",
-                                     "gzip":  14604053,
+                                     "sha256":  "eccd45e7f84a0df2d7ba3a3fe614414eff27d1d24179a27efd9d0f854ae76604",
+                                     "gzip":  14604047,
                                      "bytes":  16816284
                                  },
                   "index.js":  {

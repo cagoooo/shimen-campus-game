@@ -9,10 +9,10 @@
      instead: OVERLAP seconds before one ends the other starts from the beginning and they cross-fade (equal power). */
 (() => {
   const sources = {
-    music: 'school-song.mp3', birds: 'birds.mp3', wind: 'wind.mp3', bell: 'bell-preview.mp3', insects: 'insects.mp3', frogs: 'frogs.mp3',
+    music: 'school-song.mp3', christmas: 'christmas.mp3', birds: 'birds.mp3', wind: 'wind.mp3', bell: 'bell-preview.mp3', insects: 'insects.mp3', frogs: 'frogs.mp3',
     rain_light: 'rain-light.mp3', rain_mid: 'rain-mid.mp3', rain_heavy: 'rain-heavy.mp3'
   };
-  const LOOPED = new Set(['birds', 'wind', 'insects', 'frogs', 'rain_light', 'rain_mid', 'rain_heavy']);
+  const LOOPED = new Set(['christmas', 'birds', 'wind', 'insects', 'frogs', 'rain_light', 'rain_mid', 'rain_heavy']);
   const OVERLAP = 2.0; // seconds of cross-fade where a loop starts again
   const SPARE = 0.5; // the fade ends this long before the old copy's end
   const CURVE = 24;
