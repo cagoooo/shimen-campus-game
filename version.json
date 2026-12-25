@@ -1,7 +1,7 @@
 ﻿{
-    "version":  "0.36.1",
-    "download_bytes":  25271885,
-    "preload_bytes":  20151903,
+    "version":  "0.36.2",
+    "download_bytes":  25417420,
+    "preload_bytes":  20297438,
     "blocks_bytes":  14604048,
     "files":  {
                   "photos/gate.webp":  {
@@ -9,12 +9,12 @@
                                            "sha256":  "e861c22539ffa803322dfc85aab1e2b286c47e10580ee5bc5ec009645b71b9c1"
                                        },
                   "landing-title.woff2":  {
-                                              "bytes":  25392,
-                                              "sha256":  "84f6d39d01906cd2da16973a0f2c1f45b50716b93e2a8bf0e157171420665bc4"
+                                              "bytes":  25676,
+                                              "sha256":  "831142c96e0189801e7ce53b030a3777c6169300c5cd7319f37348b5f80820d6"
                                           },
                   "index.html":  {
-                                     "bytes":  69225,
-                                     "sha256":  "90e74d26d616d5175307568377419c1ec6b48d384572f81e3a9805d81d1e83cb"
+                                     "bytes":  69338,
+                                     "sha256":  "aab32458a303f8d86cabdec43bef46715e9a90e41b918d8e9cebc77f3503617e"
                                  },
                   "audio/school-song.mp3":  {
                                                 "bytes":  4077334,
@@ -170,9 +170,9 @@
                                           "sha256":  "7ad18d1430394810afe2eb68d584e0f4e5d34137db5b87702b2cd1857fb66ee8"
                                       },
                   "index.pck":  {
-                                    "sha256":  "8c43c7efc04652954b57e7799bc59942bb208b54613f31d3ae21449847d1cf73",
-                                    "gzip":  9968872,
-                                    "bytes":  11904900
+                                    "sha256":  "9b01b6d740ff17d11e02f691b0e967d25843c3ae6d565ba3d1b20f7d93be558f",
+                                    "gzip":  10114407,
+                                    "bytes":  12060424
                                 },
                   "apple-touch-icon.png":  {
                                                "bytes":  10854,
@@ -212,10 +212,10 @@
                                              },
                   "shaders.json":  {
                                        "bytes":  1518328,
-                                       "sha256":  "dd36520c6109408701b9123da6fabdd67fef994a2c0d243967be52f83a4f3fd7"
+                                       "sha256":  "c0876aba0b33fb38b173bbdd21d9afeb9aeaf7863a712cf58b1e8788c7bd5b09"
                                    },
                   "blocks.pck":  {
-                                     "sha256":  "df190ba66392ae7df313b49652a874bc1680dfbc1d51266730ea8032fe1bd9f4",
+                                     "sha256":  "471adb7c3ba6e6ee0943194e0c401c92b0b1eb4ae1569415fd87c0b924a051cf",
                                      "gzip":  14604048,
                                      "bytes":  16816284
                                  },

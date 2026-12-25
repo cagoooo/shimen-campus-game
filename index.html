@@ -9,14 +9,14 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.36.1｜獲得徽章移至畫面上方橫幅不擋人；聖誕模式就算龍潭下雨也會浪漫飄雪並收起雨傘露出聖誕帽">
+<meta name="whats-new" content="0.36.2｜修正聖誕樹、雪人與校門拐杖柱穿模；新增 3 位雪人聊天、雙聖誕樹點燈許願與「石門聖誕交換禮物」劇情和隱藏徽章">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.1" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.1" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.1" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.1" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.2" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.2" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -133,14 +133,14 @@ body.xmas #snowfall{display:block}
 <body>
 <canvas id="canvas" tabindex="0" aria-label="石門校園 3D 遊戲">您的瀏覽器不支援遊戲畫布，請使用新版 Chrome、Edge 或 Safari。</canvas>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.1" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.2" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
 <h1>石門・<span>心晴</span>校園</h1>
 <p class="lead">走進方塊版石門校園，跟著「心晴任務」幫同學解決小麻煩、認識自己的性格，體驗「地震防災」演練、「雨天青蛙」生命教育與大河馬書房「尋找小河馬」彩蛋，還能自己蓋方塊、從校門一路走樓梯導航到每間教室。</p>
 <ul class="tags"><li><i style="--c:var(--coral)"></i>SEL 社會情緒學習</li><li><i style="--c:var(--sky)"></i>MBTI 性格卡</li><li><i style="--c:#e0703a"></i>地震防災演練</li><li><i style="--c:#4fa36b"></i>雨天青蛙＆找小河馬</li><li><i style="--c:var(--amber)"></i>即時日夜＆聖誕點燈</li></ul>
-<div id="xmas-banner" class="xmas-banner" role="status"><b>🎄 石門聖誕節大改造進行中！</b>校園飄起浪漫雪花、前庭亮起巨型互動聖誕樹，全員與大河馬都戴上聖誕帽，還能切換溫馨聖誕輕音樂並拍下聖誕限定紀念照～（遊戲選單可隨時切回平日校園）</div>
+<div id="xmas-banner" class="xmas-banner" role="status"><b>🎄 石門聖誕節大改造進行中！</b>校園飄起浪漫雪花、3 位雪人陪你聊天、兩棵互動聖誕樹可點燈掛心願卡，還能到前庭大聖誕樹參加「石門聖誕交換禮物」集徽章，全員戴上聖誕帽配溫馨聖誕輕音樂～（遊戲選單可隨時切回平日校園）</div>
 <div id="notice" class="notice hidden" role="status" aria-live="polite"><b>📢 學校公告</b><p id="notice-text"></p></div>
 <div id="inapp" class="inapp hidden" role="note"><b>建議改用瀏覽器開啟</b><span>你正在 App 內建瀏覽器裡開啟。3D 校園用 Safari 或 Chrome 會更順，挑戰紀錄也比較不會遺失。請點右上角「⋯」選「用瀏覽器開啟」。</span><div class="inapp-actions"><button id="chrome" class="hidden">用 Chrome 開啟</button><button class="secondary" id="copy">複製連結</button></div></div>
 <div class="actions"><button id="start">開始校園冒險</button><button class="secondary" id="fullscreen">全螢幕</button></div>
@@ -160,7 +160,7 @@ body.xmas #snowfall{display:block}
 <li><img src="landing-card.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#3a8cc4">MBTI</span><h3>性格卡</h3><p>任務中回答 12 個小問題，抽出 16 種性格卡的其中一張，還有依你的回答給的亮點徽章，看見自己的優點和相處小建議</p></li>
 <li><img src="landing-quake.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#c4562b">防災</span><h3>地震防災小尖兵</h3><p>警報響起，練習「趴下、掩護、穩住」，搖晃停了雙手護頭走到操場集合；一、二、三樓教室三種版本，樓上還要學會安全下樓梯</p></li>
 <li><img src="landing-nav.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#2f8a63">導航</span><h3>五座樓梯全校導航</h3><p>選好教室，地上箭頭會帶你走進全校五座樓梯上到二、三樓，直達每一間教室門口，新生和家長都能先逛校園</p></li>
-<li><img src="landing-build.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#c98a12">彩蛋</span><h3>蓋方塊・找小河馬</h3><p>自由蓋方塊、體驗雨天青蛙生命教育、幫大河馬書房找回 15 隻小河馬；聖誕季還能賞雪、點亮前庭大聖誕樹！</p></li>
+<li><img src="landing-build.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#c98a12">彩蛋</span><h3>蓋方塊・找小河馬</h3><p>自由蓋方塊、體驗雨天青蛙生命教育、幫大河馬書房找回 15 隻小河馬；聖誕季還能賞雪、找雪人聊天、點亮聖誕樹並參加交換禮物！</p></li>
 </ul>
 </section>
 <section class="howto" aria-label="操作方式">
@@ -182,14 +182,14 @@ body.xmas #snowfall{display:block}
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.1" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.2" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.1</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.2</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title">校園準備中</p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -433,7 +433,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11904900,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12060424,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
