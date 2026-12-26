@@ -9,14 +9,14 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.36.8｜選單的選項一打開就全部看得到，長文字可以往下滑；對話都在畫面下方，不擋住主角">
+<meta name="whats-new" content="0.36.9｜按下「開始校園冒險」馬上看得到下載進度和倒數，按鈕也會說準備到哪裡了">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.8" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.8" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.8" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.8" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.9" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.9" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.9" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.9" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -53,7 +53,10 @@ h1{font-family:var(--title);font-weight:400;font-size:clamp(34px,5.2vw,100px);wo
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}.tags li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:#08122ab3;border:1px solid var(--line);font-size:var(--fs-sm);font-weight:600}.tags i{width:10px;height:10px;flex:none;background:var(--c,var(--amber))}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 18px}
 button{font:inherit;cursor:pointer;border:1px solid #ffffff50;border-radius:16px;padding:15px 24px;background:var(--cream);color:var(--ink);font-weight:700;min-height:52px;transition:transform .15s,box-shadow .15s,background .15s}
-#start{font-size:var(--fs-lg);padding:18px 34px;background:var(--amber);border-color:#ffe39a;box-shadow:0 7px 0 var(--amber-deep),0 18px 30px -12px #000a}#start::after{content:"　→"}
+#start{font-size:var(--fs-lg);padding:18px 34px;background:var(--amber);border-color:#ffe39a;box-shadow:0 7px 0 var(--amber-deep),0 18px 30px -12px #000a}#start{display:inline-flex;align-items:center;justify-content:center;gap:14px;line-height:1.35}.st-words{display:grid;justify-items:center}.st-words b::after{content:"　→"}.st-words small{font-size:max(13px,.62em);font-weight:600;opacity:.82}
+/* 還沒準備好時按鈕自己說 (2026-12-26 老師「手機端按下開始遊戲時都沒有出現倒數，會讓人家以為是當機了」): while the 3D is made ready a phone's page stops, a tap is not even heard; the number counting down is already on the button by then */
+#start{transition:transform .15s,box-shadow .15s}.st-dial{display:none;position:relative;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#123029}.st-dial video{position:absolute;inset:0;width:100%;height:100%}
+#start[data-state=preparing]{background:#19463a;border-color:#ffcf6488;color:#fff8e8;box-shadow:0 7px 0 #08122a;cursor:progress;padding-block:9px}#start[data-state=preparing] b::after{content:""}#start[data-state=preparing] .st-dial.playing{display:block}#start:disabled{opacity:.85}
 #start:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--amber-deep),0 22px 34px -12px #000a}#start:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 var(--amber-deep)}
 button:disabled{opacity:.7;cursor:wait}button.secondary{background:#ffffff14;color:inherit;box-shadow:0 7px 0 #08122a}button.secondary:hover{background:#ffffff26}
 button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
@@ -90,8 +93,10 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;gap:28px}.shot{padding:0 0 10% 4%;max-width:720px}.footer-inner{grid-template-columns:1fr}#landing{background:linear-gradient(#0c1834cc,#0c1834ee),url(landing-bg.webp) center bottom/cover no-repeat,var(--night)}}
 @media(max-width:640px){.howto{grid-template-columns:1fr}.footer-points{grid-template-columns:1fr}.topbar .pill{display:none}.brand b{font-size:16px}.sticker{font-size:13px;padding:8px 12px}.footer-bottom{flex-direction:column;text-align:center}}
 @media(max-width:520px){h1{font-size:11.2vw}.cards{grid-template-columns:1fr}.cards li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:start;padding:16px}.cards img{grid-row:1/span 3;width:84px;height:84px;margin:0}.cards .tag{justify-self:start}.actions{gap:10px}#start{flex:1 1 100%;padding:16px 20px}button.secondary{flex:1 1 100%}.when span{font-size:12px;padding:6px 10px}}
+/* 橫拿手機、很小的手機 (2026-12-26): the start button in sight without scrolling; what the tags say is told by the cards below */
+@media(max-height:600px) and (max-width:1000px){.tags{display:none}.hero{padding-top:6px}.copy .eyebrow{margin:0}.lead{margin:8px 0 0}.actions{margin:14px 0 12px}}@media(max-height:480px){.eyebrow{display:none}.topbar{padding-block:6px}.lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#start{padding-block:10px}}
 @media(prefers-reduced-motion:reduce){.frame .night,.when .n{animation:none;opacity:0}button,.cards li{transition:none}}
-#countdown{position:fixed;inset:0;z-index:2;--dial:min(60vmin,420px);display:grid;place-content:center;justify-items:center;gap:6px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2f6650,transparent 70%),#193e35}.cd-dial{position:relative;width:var(--dial);height:var(--dial);display:grid;place-items:center}.cd-ring{position:absolute;inset:0;border-radius:50%;border:calc(var(--dial)*.03) solid #ffffff1f;border-top-color:#ffcf64;will-change:transform;animation:cd-spin 1.2s linear infinite}.cd-window{position:relative;width:1.4em;height:1em;font-size:calc(var(--dial)*.5);line-height:1;font-weight:800;color:#ffcf64;font-variant-numeric:tabular-nums}.cd-window span{position:absolute;inset:0;text-align:center;opacity:0;will-change:opacity,transform;animation:cd-tick 1s linear both}.cd-window .cd-last{animation-name:cd-hold}.cd-title{margin:10px 0 0;font-size:clamp(20px,5vmin,28px);font-weight:700;letter-spacing:.08em;color:#fff8e8}.cd-note{position:relative;margin:0;min-height:1.8em;font-size:clamp(14px,3.4vmin,17px)}.cd-note span{display:block;will-change:opacity;animation:cd-out .4s var(--wait) forwards}.cd-note .cd-late{position:absolute;inset:0;opacity:0;animation:cd-in .4s var(--wait) forwards}@keyframes cd-spin{to{transform:rotate(1turn)}}@keyframes cd-tick{0%{opacity:0;transform:scale(1.2)}6%{opacity:1}28%{transform:scale(1)}94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}@keyframes cd-hold{0%{opacity:0;transform:scale(1.2)}6%{opacity:1}28%,100%{opacity:1;transform:scale(1)}}@keyframes cd-out{to{opacity:0}}@keyframes cd-in{to{opacity:1}}.cd-dial video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0}.cd-dial.playing video{opacity:1}.cd-dial.playing .cd-ring,.cd-dial.playing .cd-window{visibility:hidden}@media(prefers-reduced-motion:reduce){.cd-ring{animation-duration:4s}}
+#countdown{position:fixed;inset:0;z-index:2;--dial:min(60vmin,420px);display:grid;place-content:center;justify-items:center;gap:6px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2f6650,transparent 70%),#193e35}.cd-dial{position:relative;width:var(--dial);height:var(--dial);display:grid;place-items:center}.cd-ring{position:absolute;inset:0;border-radius:50%;border:calc(var(--dial)*.03) solid #ffffff1f;border-top-color:#ffcf64;will-change:transform;animation:cd-spin 1.2s linear infinite}.cd-window{position:relative;width:1.4em;height:1em;font-size:calc(var(--dial)*.5);line-height:1;font-weight:800;color:#ffcf64;font-variant-numeric:tabular-nums}.cd-window span{position:absolute;inset:0;text-align:center;opacity:0;will-change:opacity,transform;animation:cd-tick 1s linear both}.cd-window .cd-last{animation-name:cd-hold}.cd-title{margin:10px 0 0;font-size:clamp(20px,5vmin,28px);font-weight:700;letter-spacing:.08em;color:#fff8e8}.cd-note{position:relative;margin:0;min-height:1.8em;font-size:clamp(14px,3.4vmin,17px)}.cd-note span{display:block;will-change:opacity;animation:cd-out .4s var(--wait) forwards}.cd-note .cd-late{position:absolute;inset:0;opacity:0;animation:cd-in .4s var(--wait) forwards}@keyframes cd-spin{to{transform:rotate(1turn)}}@keyframes cd-tick{0%{opacity:0;transform:scale(1.2)}6%{opacity:1}28%{transform:scale(1)}94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}@keyframes cd-hold{0%{opacity:0;transform:scale(1.2)}6%{opacity:1}28%,100%{opacity:1;transform:scale(1)}}@keyframes cd-out{to{opacity:0}}@keyframes cd-in{to{opacity:1}}.cd-dial video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0}.cd-dial.playing video{opacity:1}.cd-dial.playing .cd-ring,.cd-dial.playing .cd-window{visibility:hidden}@media(prefers-reduced-motion:reduce){.cd-ring{animation-duration:4s}}.cd-pct,.cd-line{display:none}#countdown.fetching .cd-window,#countdown.fetching .cd-note,#countdown.fetching video{display:none}#countdown.fetching .cd-ring{visibility:visible}#countdown.fetching .cd-pct{display:block;position:relative;font-size:calc(var(--dial)*.3);line-height:1;font-weight:800;color:#ffcf64;font-variant-numeric:tabular-nums}#countdown.fetching .cd-line{display:block;margin:0;min-height:1.8em;font-size:clamp(14px,3.4vmin,17px)}
 #selform{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#0c1834b8}
 #selBox{width:min(100%,460px);max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:18px;padding:22px 22px 18px;box-shadow:0 10px 0 #08122a,0 24px 40px -16px #000}
 #selBox h2{margin:0 0 6px;font-size:clamp(21px,1vw + 17px,26px);color:#27695c}
@@ -182,7 +187,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 })();
 </script>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.8" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.9" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -191,7 +196,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <ul class="tags"><li><i style="--c:var(--coral)"></i>SEL 社會情緒學習</li><li><i style="--c:var(--sky)"></i>MBTI 性格卡</li><li><i style="--c:#e0703a"></i>地震防災演練</li><li><i style="--c:#4fa36b"></i>雨天青蛙＆找小河馬</li><li><i style="--c:var(--amber)"></i>即時日夜＆聖誕點燈</li></ul>
 <div id="notice" class="notice hidden" role="status" aria-live="polite"><b>📢 學校公告</b><p id="notice-text"></p></div>
 <div id="inapp" class="inapp hidden" role="note"><b>建議改用瀏覽器開啟</b><span>你正在 App 內建瀏覽器裡開啟。3D 校園用 Safari 或 Chrome 會更順，挑戰紀錄也比較不會遺失。請點右上角「⋯」選「用瀏覽器開啟」。</span><div class="inapp-actions"><button id="chrome" class="hidden">用 Chrome 開啟</button><button class="secondary" id="copy">複製連結</button></div></div>
-<div class="actions"><button id="start">開始校園冒險</button><button class="secondary" id="fullscreen">全螢幕</button></div>
+<div class="actions"><button id="start"><span class="st-dial" id="prepDial" aria-hidden="true"><video id="prepVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></span><span class="st-words"><b id="startText">開始校園冒險</b><small id="startNote">第一次要先下載，建議用 Wi-Fi</small></span></button><button class="secondary" id="fullscreen">全螢幕</button></div>
 <div class="loadbox"><progress id="progress" class="hidden"></progress><p id="status" role="status">第一次進入需要下載遊戲，建議使用 Wi-Fi。</p><p id="ver-line" class="ver-line" aria-live="polite"></p></div>
 <p id="xmas-banner" class="xmas-banner"><b>🎄 聖誕限定</b>找雪人、點亮聖誕樹、交換禮物集徽章</p>
 </div>
@@ -231,16 +236,16 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.8" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.9" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.8</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.9</span></div>
 </footer>
-<div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title">校園準備中</p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
+<div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
 <div id="help" class="hidden"><button id="restart">重新載入</button></div>
 <div id="lost" class="hidden" role="alert"><div class="lost-box"><p id="lostText"></p><p id="lostWhy" class="lost-why"></p><button id="lostReload" class="hidden">重新載入</button></div></div>
@@ -580,17 +585,22 @@ if('serviceWorker' in navigator){
 const versionInfo=Promise.race([fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),5000))]);
 const start=document.getElementById('start'),status=document.getElementById('status'),progress=document.getElementById('progress'),landing=document.getElementById('landing');
 const say=text=>{status.textContent=text};
+// What the button says of itself, so that nobody has to find the line below it (under the edge of a phone's screen).
+const button=(state,text,note)=>{start.dataset.state=state;document.getElementById('startText').textContent=text;document.getElementById('startNote').textContent=note};
 let downloadMB=0,loadMB=0,started=false,ready=false,launched=false,loaded=false,loading=null,stall=0;
 let t0=0,changed=0,last=-1,slow=false,downloadFinished=false;
 const wait=s=>s<10?'不到 10 秒':s<60?'約剩 '+Math.max(10,Math.round(s/5)*5)+' 秒':'約剩 '+Math.round(s/60)+' 分鐘';
 // Progress counts the engine (wasm) and game data (pck); the music streams after the campus opens.
 config.onProgress=(current,total)=>{
- if(!total)return;
+ if(!total||broken)return;
  const now=performance.now(),f=Math.min(1,current/total);
  if(current!==last){last=current;changed=now;slow=false}
  progress.classList.remove('hidden');progress.value=f;
+ const elapsed=(now-t0)/1000,eta=f>.03&&elapsed>2?elapsed*(1-f)/f:0,percent=Math.floor(f*100)+'%';
+ document.getElementById('cdPct').textContent=percent;
+ document.getElementById('cdLine').textContent=f>=1?'下載好了，正在打開校園…':(loadMB?'約 '+Math.round(f*loadMB)+'／'+loadMB+' MB':'正在下載')+(eta?'・'+wait(eta):'');
+ if(!launched)button('loading','開始校園冒險',f>=1?'下載好了，正在打開校園…':'背景下載中 '+percent+(eta?'・'+wait(eta):''));
  if(f>=1){downloadFinished=true;say('校園資料已下載，正在準備遊戲引擎…');return}
- const elapsed=(now-t0)/1000,eta=f>.03&&elapsed>2?elapsed*(1-f)/f:0;
  say((launched?'正在下載校園 ':'正在預先下載校園 ')+Math.round(f*100)+'%'+(loadMB?'・約 '+Math.round(f*loadMB)+'／'+loadMB+' MB':'')+(eta?'・'+wait(eta):''));
 };
 const engine=new Engine(config);
@@ -645,6 +655,16 @@ const warmOtherLook=()=>{
  const first=new Set(shaderList.looks[firstLook()]||[]);
  warmedRest=warmSet(shaderList,shaderList.programs.map((_,index)=>index).filter(index=>!first.has(index))).catch(()=>{});
 };
+// A download that broke off: the button offers to load the page again, instead of 背景下載中 23% for ever.
+let broken=false;
+const lost=error=>{
+ if(broken)return;
+ broken=true;clearInterval(stall);console.error(error);
+ countdown.classList.add('hidden');start.disabled=false;
+ button('failed','重新載入','剛才沒有成功，按這裡再試一次');
+ say('校園載入失敗，請按「重新載入」再試一次。'+String(error&&error.message||error));
+ document.getElementById('help').classList.remove('hidden');
+};
 // Same steps as Engine.startGame, split so the download can begin while visitors read this page.
 const beginLoad=()=>{
  if(loading)return loading;
@@ -663,7 +683,7 @@ const beginLoad=()=>{
   }
   return Promise.all(files);
  }).then(()=>{loaded=true;clearInterval(stall);if(!lite)cdVideo.preload='auto';preBoot()}); // the countdown video waits, so it does not slow the campus
- loading.catch(()=>clearInterval(stall));
+ loading.catch(lost);
  return loading;
 };
 versionInfo.then(info=>{
@@ -675,7 +695,7 @@ versionInfo.then(info=>{
 }).catch(()=>{});
 // Check WebGL 2 before anyone waits for a download.
 const missing=Engine.getMissingFeatures({threads:false});
-if(missing.length){console.warn('Missing features:',missing);start.disabled=true;say('這個瀏覽器無法顯示 3D 校園（不支援 WebGL 2）。請改用新版 Chrome、Edge 或 Safari 開啟。');}
+if(missing.length){console.warn('Missing features:',missing);start.disabled=true;button('failed','這個瀏覽器打不開','請改用新版 Chrome、Edge 或 Safari');say('這個瀏覽器無法顯示 3D 校園（不支援 WebGL 2）。請改用新版 Chrome、Edge 或 Safari 開啟。');}
 // Other in-app browsers have no escape flag: offer copy, and Chrome on Android. LINE is redirected in <head>.
 const ua=navigator.userAgent||'';
 const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|KAKAOTALK|\bLine\//i.test(ua);
@@ -689,12 +709,16 @@ if(inApp){
 // 10-20 s on a phone. That wait used to start only at 「開始校園冒險」. Now, once the download is in and while the visitor is
 // still reading this page, the engine starts behind it: the campus waits at its own menu, out of sight, and the button only
 // lifts the page. A tap during the pause is kept and handled right after it.
-let booting=null,drawn=false;
+let booting=null,drawn=false,bootAt=0;
 window.campusBehind=true; // the campus draws nothing more once ready, until this page lifts (scripts/campus.gd _report_drawn)
-window.campusDrawn=()=>{drawn=true;mark('首頁後面已畫好');warmOtherLook();if(launched&&ready)reveal();else if(!launched)say('校園準備好了，按「開始校園冒險」馬上進入！')};
+window.campusDrawn=()=>{
+ if(!drawn&&bootAt)try{localStorage.setItem('campus-wait-seconds',((performance.now()-bootAt)/1000).toFixed(1))}catch(error){}
+ drawn=true;mark('首頁後面已畫好');warmOtherLook();prepVideo.pause();
+ if(launched)enter();else{button('ready','開始校園冒險','準備好了，按了馬上進入');say('校園準備好了，按「開始校園冒險」馬上進入！')}
+};
 const boot=()=>{
  if(booting)return booting;
- mark('準備 3D');
+ mark('準備 3D');bootAt=performance.now();
  const touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
  const user=(touch?['--touch-ui']:[]).concat(forceReal?['--real']:[]).concat(lite?['--lite='+lite]:[]);
  booting=warmShaders().then(()=>engine.start({args:['--main-pack',pack].concat(user.length?['--'].concat(user):[]),onExit:()=>location.reload()})).then(()=>{started=true;mark('啟動後')});
@@ -703,11 +727,15 @@ const boot=()=>{
 const preBoot=()=>{
  if(launched||booting||missing.length||inApp||saveData||document.hidden)return;
  say('校園下載好了，正在背景準備 3D 畫面…');
- // Painted before the pause starts.
- requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+ // The number counting down on the button first: during the pause a phone neither hears a tap nor redraws the page, but a video plays on.
+ const seconds=waitSeconds();
+ button('preparing','校園準備中','約 '+seconds+' 秒，變黃色就能按');
+ try{prepVideo.currentTime=20-seconds}catch(error){}
+ prepVideo.play().catch(()=>{});
+ videoRunning(prepVideo,document.getElementById('prepDial')).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
   if(launched||booting)return;
-  boot().catch(error=>{console.error(error);booting=null});
- },300)));
+  boot().catch(error=>{console.error(error);booting=null;button('idle','開始校園冒險','按一下就開始')});
+ },200))));
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded)preBoot()});
 // Start downloading right away, except where the visitor is about to switch browser or asked to save data.
@@ -717,57 +745,67 @@ if(!missing.length&&!inApp&&!saveData)beginLoad();
 // A video keeps playing, because the phone's media system draws it, so the countdown is a video (tools/make_countdown_video.py).
 // The CSS numbers underneath stay for a browser that will not play it. It starts from how long this device took last time.
 const countdown=document.getElementById('countdown'),digits=document.getElementById('cdDigits'),dial=document.getElementById('cdDial'),cdVideo=document.getElementById('cdVideo');
-let waitStart=0;
+let counting=false;
 const waitSeconds=()=>{let seen=0;try{seen=Number(localStorage.getItem('campus-wait-seconds'))||0}catch(error){}return seen?Math.min(20,Math.max(5,Math.ceil(seen)+2)):20};
+// Pressed before the download is in: how far it is, over the whole screen at once (it used to be one line under the button).
+const showDownload=()=>{document.getElementById('cdTitle').textContent='校園下載中';countdown.classList.add('fetching');countdown.classList.remove('hidden')};
 const showCountdown=()=>{
- const seconds=waitSeconds();
+ // Pressed while the 3D is being made ready already: only what is left of it.
+ const seconds=Math.max(3,waitSeconds()-(bootAt?Math.floor((performance.now()-bootAt)/1000):0));
+ counting=true;document.getElementById('cdTitle').textContent='校園準備中';countdown.classList.remove('fetching');
  digits.innerHTML=Array.from({length:seconds},(_,i)=>'<span'+(i==seconds-1?' class="cd-last"':'')+' style="animation-delay:'+i+'s">'+(seconds-i)+'</span>').join('');
  countdown.style.setProperty('--wait',seconds+'s');
- countdown.classList.remove('hidden');waitStart=performance.now();
+ countdown.classList.remove('hidden');
  try{cdVideo.currentTime=20-seconds}catch(error){}
  cdVideo.play().catch(()=>{});
 };
 // The video shows only once it plays, and that is told by an event, which waits while the page is blocked. Started before the
 // video played, an iPhone showed the stopped CSS 20 the whole time (老師 2026-11-15). So wait for it, up to VIDEO_WAIT ms.
 const VIDEO_WAIT=2500;
-const videoRunning=()=>new Promise(resolve=>{
- const done=()=>{clearTimeout(timer);cdVideo.removeEventListener('playing',done);if(!cdVideo.paused)dial.classList.add('playing');resolve()};
+const videoRunning=(video,round)=>new Promise(resolve=>{
+ const done=()=>{clearTimeout(timer);video.removeEventListener('playing',done);if(!video.paused&&video.readyState>=3)round.classList.add('playing');resolve()};
  const timer=setTimeout(done,VIDEO_WAIT);
- cdVideo.addEventListener('playing',done);
- if(!cdVideo.paused&&cdVideo.readyState>=3)done();
+ video.addEventListener('playing',done);
+ if(!video.paused&&video.readyState>=3)done();
 });
 const reveal=()=>{
  if(landing.classList.contains('hidden'))return;
  landing.classList.add('hidden');window.campusBehind=false;mark('校園裡');document.getElementById('canvas').focus();
  window.campusStats.begin(); // a visit counts when the campus is shown, not when it got ready behind this page
- if(waitStart)requestAnimationFrame(()=>{try{localStorage.setItem('campus-wait-seconds',((performance.now()-waitStart)/1000).toFixed(1))}catch(error){}});
+ cdVideo.pause();prepVideo.pause();
 };
-window.campusReady=()=>{ready=true;if(started&&launched)reveal()};
+window.campusReady=()=>{ready=true};
+// Into the campus once its first frames are drawn; before that the page would only uncover a frozen one. If that is never told
+// (it should be), after 25 s in which this page was free: seconds in which it stood still do not count.
+let free=0,watch=0;
+const enter=()=>{
+ if(drawn&&ready){clearInterval(watch);reveal();return}
+ if(!watch)watch=setInterval(()=>{if(landing.classList.contains('hidden'))clearInterval(watch);else if(started&&++free>=25){clearInterval(watch);reveal()}},1000);
+};
 start.onclick=async()=>{
- if(missing.length)return;
+ if(broken){location.reload();return}
+ if(missing.length||launched)return;
+ launched=true;
+ if(drawn&&ready){enter();return}
+ start.disabled=true;progress.classList.remove('hidden');
  // Inside the tap, so that a phone in low power mode lets the video play later.
- cdVideo.play().then(()=>{if(!countdown.classList.contains('hidden'))return;cdVideo.pause();cdVideo.currentTime=0}).catch(()=>{});
- launched=true;start.disabled=true;progress.classList.remove('hidden');
+ cdVideo.play().then(()=>{if(counting)return;cdVideo.pause();cdVideo.currentTime=0}).catch(()=>{});
  if(!loaded&&last<0)say('正在下載校園…');
+ // Something to see at once, whatever the campus is doing: how far the download is, or the seconds left.
+ if(loaded)showCountdown();else showDownload();
  try{
   await beginLoad();
   progress.value=1;
-  if(booting){
-   // Prepared behind this page already (or being prepared): show the campus as soon as it is ready.
-   await booting;
-   // Shown once the first frames are drawn (the shaders ready); before that the page would only uncover a frozen campus.
-   if(drawn&&ready)reveal();else{say('校園快準備好了…');setTimeout(reveal,25000)}
-   return;
-  }
-  // The first frame compiles the 3D shaders and blocks the page, so show the message before starting.
-  say('正在準備 3D 畫面…第一次約需 10～20 秒，之後再開會快很多。');
-  showCountdown();
-  // The video running and drawn before the page blocks; without it, the CSS numbers at least get painted.
-  await videoRunning();
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(resolve,200))));
+  if(!booting){
+   // The first frame compiles the 3D shaders and blocks the page, so the countdown is up and running before starting.
+   say('正在準備 3D 畫面…第一次約需 10～20 秒，之後再開會快很多。');
+   if(!counting)showCountdown();
+   await videoRunning(cdVideo,dial);
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(resolve,200))));
+  }else videoRunning(cdVideo,dial);
   await boot();
-  if(ready)reveal();else setTimeout(reveal,25000);
- }catch(error){clearInterval(stall);countdown.classList.add('hidden');console.error(error);say('遊戲載入失敗，請重新整理後再試。'+String(error.message||error));document.getElementById('help').classList.remove('hidden');}
+  enter();
+ }catch(error){lost(error)}
 };
 document.getElementById('canvas').addEventListener('contextmenu',event=>event.preventDefault());
 </script>
