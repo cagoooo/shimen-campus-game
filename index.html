@@ -9,14 +9,14 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.36.4｜路線指引大升級：自動繞開聖誕樹與雪人、方塊地板箭頭不陷地、小地圖同步畫紅白路線、背對箭頭提醒與樓梯換青藍色、點地圖可隨時取消帶路；校園導航新增景點目的地、起終點互換與自動走快轉 2×">
+<meta name="whats-new" content="0.36.5｜新增「回報問題」：看到怪怪的地方就按「回報」，畫面和位置會直接送給老師，還能圈出哪裡有問題">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.4" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.4" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.4" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.4" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.5" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.5" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.5" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.5" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -103,6 +103,26 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 #selMsg{min-height:1.5em;margin:0 0 10px;color:#b3412a;font-size:var(--fs-sm);font-weight:700}#selMsg.ok{color:#27695c}
 .sel-actions{display:flex;gap:10px}.sel-actions button{flex:1;min-height:50px;padding:12px;box-shadow:none}
 #selSend{background:var(--amber);border-color:#e3b74f}#selSkip{background:#e9e1c6;color:var(--ink);border-color:#d6c99f}
+/* 回報問題 (2026-12-26): the form over the campus, beside its screenshot on a wide or short screen */
+#bugform{position:fixed;inset:0;z-index:61;display:grid;place-items:center;padding:12px;background:#0c1834b8}
+#bugBox{width:min(100%,560px);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--cream);color:var(--ink);border-radius:18px;padding:18px 20px 0;box-shadow:0 10px 0 #08122a,0 24px 40px -16px #000;outline:none}
+#bugBox h2{margin:0 0 4px;font-size:clamp(20px,1vw + 16px,25px);color:#27695c}
+.bug-note{margin:0 0 10px;font-size:var(--fs-sm);line-height:1.6;color:#4f6359}
+#bugShot{display:block;width:auto;height:auto;max-width:100%;max-height:34vh;margin:0 auto;border:3px solid var(--ink);border-radius:10px;cursor:crosshair;touch-action:manipulation}
+.bug-tip{margin:6px 0 10px;text-align:center;font-size:var(--fs-sm);color:#4f6359}
+#bugKinds{border:0;margin:0 0 10px;padding:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:8px}
+#bugKinds legend{padding:0;margin:0 0 6px;font-weight:700;font-size:var(--fs-sm)}
+#bugKinds label{position:relative;display:grid;place-items:center;min-height:46px;padding:6px 8px;border:2px solid #cdbd8c;border-radius:12px;background:#fff;font-size:var(--fs-sm);font-weight:700;text-align:center;line-height:1.3;cursor:pointer}
+#bugKinds input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#bugKinds label:has(input:checked){background:#27695c;border-color:#27695c;color:#fff}
+#bugKinds label:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:1px}
+#bugWords{display:block;width:100%;min-height:62px;margin:0 0 8px;padding:9px 12px;font:inherit;font-size:17px;border:2px solid #cdbd8c;border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+#bugWords:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:#7fb7c9}
+/* 送出 stays in sight at the bottom of the form on a phone held sideways */
+.bug-foot{position:sticky;bottom:0;padding:6px 0 14px;background:var(--cream)}
+#bugMsg{min-height:0;margin:0 0 6px;color:#b3412a;font-size:var(--fs-sm);font-weight:700}#bugMsg.ok{color:#27695c}
+#bugSend{background:var(--amber);border-color:#e3b74f}#bugCancel{background:#e9e1c6;color:var(--ink);border-color:#d6c99f}
+@media(orientation:landscape) and (max-height:620px){#bugBox{width:min(100%,900px)}.bug-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}#bugShot{max-height:calc(100vh - 170px)}}
 /* 有新版本通知・已更新提示 (2026-11-28) */
 .upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 24px));background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink),0 18px 40px -12px #000a;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:var(--fs-md);line-height:1.4}
 .upd.hidden{display:none}
@@ -133,7 +153,7 @@ body.xmas #snowfall{display:block}
 <body>
 <canvas id="canvas" tabindex="0" aria-label="石門校園 3D 遊戲">您的瀏覽器不支援遊戲畫布，請使用新版 Chrome、Edge 或 Safari。</canvas>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.4" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.5" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -182,14 +202,14 @@ body.xmas #snowfall{display:block}
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.4" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.5" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.4</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.5</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title">校園準備中</p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -203,6 +223,32 @@ body.xmas #snowfall{display:block}
 <p id="selMsg" role="status"></p>
 <div class="sel-actions"><button type="submit" id="selSend">送出給老師</button><button type="button" class="secondary" id="selSkip">略過</button></div>
 </form></div>
+<div id="bugform" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bugTitle"><form id="bugBox" novalidate autocomplete="off" tabindex="-1">
+<h2 id="bugTitle">回報問題給老師</h2>
+<p class="bug-note">會送出這張遊戲畫面、你在校園的位置和裝置種類，只有老師看得到。不用寫名字。</p>
+<div class="bug-body"><div><canvas id="bugShot" aria-label="剛才的遊戲畫面"></canvas><p class="bug-tip" id="bugTip">點一下圖片，圈出有問題的地方</p></div>
+<div><fieldset id="bugKinds"><legend>發生什麼事？（選一個）</legend><label><input type="radio" name="bugKind" value="卡住出不來"><span>卡住出不來</span></label><label><input type="radio" name="bugKind" value="穿過牆或東西"><span>穿過牆或東西</span></label><label><input type="radio" name="bugKind" value="畫面怪怪的"><span>畫面怪怪的</span></label><label><input type="radio" name="bugKind" value="按鈕或文字有問題"><span>按鈕或文字有問題</span></label><label><input type="radio" name="bugKind" value="很慢或會停住"><span>很慢或會停住</span></label><label><input type="radio" name="bugKind" value="其他"><span>其他</span></label></fieldset>
+<textarea id="bugWords" maxlength="200" rows="2" placeholder="想多說一點可以寫在這裡（不寫也可以）" aria-label="想多說一點"></textarea>
+<div class="bug-foot"><p id="bugMsg" role="status"></p>
+<div class="sel-actions"><button type="submit" id="bugSend">送出給老師</button><button type="button" class="secondary" id="bugCancel">取消</button></div></div></div></div>
+</form></div>
+<script>
+// 最近的程式錯誤 (2026-12-26): kept in this page only, and sent with a 回報問題 when a student presses 送出. The engine reports its own
+// errors through console.error too. The last five different ones, newest first.
+window.campusErrors=[];
+(()=>{
+const keep=text=>{
+ text=String(text||'').replace(/\s+/g,' ').trim().slice(0,170);
+ if(!text)return;
+ const list=window.campusErrors,at=list.indexOf(text);if(at>=0)list.splice(at,1);
+ list.unshift(text);list.length=Math.min(5,list.length);
+};
+const old=console.error;
+console.error=(...args)=>{try{keep(args.map(a=>a&&a.message?a.message:String(a)).join(' '))}catch(error){}old.apply(console,args)};
+addEventListener('error',event=>keep(event.message));
+addEventListener('unhandledrejection',event=>keep('未接住：'+((event.reason&&event.reason.message)||event.reason)));
+})();
+</script>
 <script>
 // 聖誕節風格切換 (2026-12-25): Taiwan Dec 20–Jan 5 defaults ON, ?xmas=1 / ?xmas=0 overrides, landing toggle updates URL & game arg.
 (()=>{
@@ -361,6 +407,87 @@ return (json,callback)=>{
 };
 })();
 </script>
+<script>
+// 回報問題 (2026-12-26, 老師：「加入截圖回報錯誤的功能，更快獲得學生回報的即時截圖，不用我特別跑去手機拍照跟您說位置」): the campus
+// (scripts/bug_report.gd) hands over its screenshot and where the student is; the student picks what went wrong, may circle the spot
+// on the picture and add a line; it all goes to the school's sheet (backend/gas/BugReport.gs, write only). No name is asked for.
+// ?statstest and this computer (localhost) write to the test sheet. The callback gets 'sent:<kind>', or '' when it was closed.
+window.campusReport=(()=>{
+const url='https://script.google.com/macros/s/AKfycbw6Z0xv0UTYEzoJTl51k63RBoBRWPkzQmp6aBMxnnx4qHrbd8ZXWRPr90ygLpDUI0QIsQ/exec';
+const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const test=local||new URLSearchParams(location.search).has('statstest');
+const version=((document.querySelector('.footer-bottom .pill')||{}).textContent||'').replace(/[^0-9.]/g,'');
+const get=name=>document.getElementById(name);
+const layer=get('bugform'),form=get('bugBox'),msg=get('bugMsg'),send=get('bugSend'),shot=get('bugShot'),words=get('bugWords'),tip=get('bugTip');
+const WAIT=20000,LATE=45000; // ms: between two reports from one device; how long a slow school network may take
+let info=null,answer=null,id='',busy=false,picture=null,ring=null,sentAt=-WAIT;
+const say=(text,ok)=>{msg.textContent=text;msg.classList.toggle('ok',!!ok)};
+const close=result=>{
+ layer.classList.add('hidden');const done=answer;answer=null;info=null;picture=null;ring=null;busy=false;send.disabled=false;
+ const canvas=get('canvas');if(canvas)canvas.focus();
+ if(done)done(result);
+};
+const draw=()=>{
+ if(!picture)return;
+ const pen=shot.getContext('2d');pen.drawImage(picture,0,0,shot.width,shot.height);
+ if(!ring)return;
+ const size=Math.max(shot.width,shot.height)*.055;
+ for(const [color,width] of [['#fff',size*.3],['#e0262f',size*.17]]){pen.beginPath();pen.arc(ring.x,ring.y,size,0,Math.PI*2);pen.strokeStyle=color;pen.lineWidth=width;pen.stroke()}
+};
+shot.onclick=event=>{
+ if(!picture||busy)return;
+ const box=shot.getBoundingClientRect(),edge=shot.clientLeft; // the border is outside the picture
+ ring={x:(event.clientX-box.left-edge)*shot.width/shot.clientWidth,y:(event.clientY-box.top-edge)*shot.height/shot.clientHeight};
+ draw();tip.textContent='圈好了，想換位置就再點一次';
+};
+// Keys typed here are the form's: the campus underneath must not walk or open menus.
+for(const kind of ['keydown','keyup','keypress'])form.addEventListener(kind,event=>{event.stopPropagation();if(kind==='keydown'&&event.key==='Escape'&&!busy)close('')});
+get('bugCancel').onclick=()=>{if(!busy)close('')};
+get('bugKinds').onchange=()=>{if(!busy)say('')};
+const device=()=>{
+ const pad=/iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ const phone=/iPhone|iPod/.test(navigator.userAgent),android=/Android/.test(navigator.userAgent);
+ const short=Math.min(screen.width,screen.height),touch=matchMedia('(pointer: coarse)').matches;
+ const name=pad?'iPad':phone?'iPhone':android?(short<600?'Android 手機':'Android 平板'):/CrOS/.test(navigator.userAgent)?'Chromebook':touch?'觸控電腦':'電腦';
+ return name+'・'+innerWidth+'×'+innerHeight+' 點・'+(Math.round(devicePixelRatio*100)/100)+' 倍・'+(innerWidth>=innerHeight?'橫':'直')+'・每秒 '+info.fps+' 格';
+};
+form.onsubmit=event=>{
+ event.preventDefault();
+ if(busy||!info)return;
+ const picked=form.querySelector('input[name=bugKind]:checked');
+ if(!picked){say('請先選一個「發生什麼事」');get('bugKinds').scrollIntoView({block:'nearest'});return}
+ const left=Math.ceil((WAIT-(performance.now()-sentAt))/1000);
+ if(left>0){say('剛剛才送過一張，請等 '+left+' 秒再送');return}
+ let image=info.image||'';
+ if(ring)try{image=shot.toDataURL('image/jpeg',.72).split(',')[1]||image}catch(error){}
+ busy=true;send.disabled=true;say('送出中，請等一下…',true);
+ const body={action:'bug_report',id,version,test,kind:picked.value,note:words.value,place:info.place,spot:info.spot,state:info.state,
+  device:device(),browser:navigator.userAgent+' '+location.search,errors:window.campusErrors.join('｜'),image};
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),LATE);
+ fetch(url,{method:'POST',body:JSON.stringify(body),signal:stop.signal}).then(r=>r.json()).then(res=>{
+  clearTimeout(timer);
+  if(res&&res.ok){sentAt=performance.now();say('✓ 謝謝你，老師收到了！',true);setTimeout(()=>close('sent:'+picked.value),1200);return}
+  busy=false;send.disabled=false;say((res&&res.message)||'沒有送成功，請再按一次「送出給老師」');
+ }).catch(()=>{clearTimeout(timer);busy=false;send.disabled=false;say('網路好像不穩，請再按一次「送出給老師」')});
+};
+return (json,callback)=>{
+ try{info=JSON.parse(json)}catch(error){info={}}
+ answer=callback;busy=false;send.disabled=false;ring=null;picture=null;say('');
+ // One code per report: a retry after a lost answer is written once (backend/gas/BugReport.gs).
+ id=Math.random().toString(36).slice(2,10).padEnd(8,'0')+Math.random().toString(36).slice(2,6);
+ form.reset();form.scrollTop=0;
+ tip.textContent='點一下圖片，圈出有問題的地方';
+ shot.classList.toggle('hidden',!info.image);tip.classList.toggle('hidden',!info.image);
+ if(info.image){
+  const image=new Image();
+  image.onload=()=>{shot.width=image.naturalWidth;shot.height=image.naturalHeight;picture=image;draw()};
+  image.src='data:image/jpeg;base64,'+info.image;
+ }
+ layer.classList.remove('hidden');
+ setTimeout(()=>form.focus({preventScroll:true}),30); // off the canvas, and no phone keyboard until the text box is tapped
+};
+})();
+</script>
 <script src="index.js"></script>
 <script src="campus-audio.js"></script>
 <script>
@@ -433,7 +560,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12106568,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12118764,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
