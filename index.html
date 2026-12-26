@@ -9,14 +9,14 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.36.9｜按下「開始校園冒險」馬上看得到下載進度和倒數，按鈕也會說準備到哪裡了">
+<meta name="whats-new" content="0.36.10｜網頁一打開就按「開始校園冒險」也會馬上有反應；按下後看得到下載進度和倒數">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.9" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.9" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.9" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.9" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.10" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.10" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.10" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.10" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -187,7 +187,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 })();
 </script>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.9" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.10" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -236,14 +236,14 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.9" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.10" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.9</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.10</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -615,29 +615,52 @@ document.getElementById('restart').onclick=()=>location.reload();
 // the engine waits for it; the other look's programs follow once the campus has drawn (window.campusDrawn), while it waits
 // idle behind this page, so changing the look in the menu finds them ready too.
 let warmed=null,shaderList=null,warmedRest=null;
-const warmSet=(list,indices)=>new Promise(resolve=>{
- if(!indices.length)return resolve();
- const gl=document.createElement('canvas').getContext('webgl2',list.attributes);
+// The work itself; it is also sent to a worker as text, so it uses nothing else of this page. Tells whether it could be done.
+const warmJob=async(canvas,{attributes,extensions,programs,heads,bodies})=>{
+ const gl=canvas.getContext('webgl2',attributes);
  const parallel=gl&&gl.getExtension('KHR_parallel_shader_compile');
- if(!parallel)return resolve();
+ if(!parallel)return false;
  // The engine's own list (tools/record_web_shaders.py); a name this browser lacks just returns nothing.
- for(const name of list.extensions)gl.getExtension(name);
- const programs=indices.map(index=>{
+ for(const name of extensions)gl.getExtension(name);
+ const wait=ms=>new Promise(next=>setTimeout(next,ms)),until=performance.now()+30000;
+ const done=program=>gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR);
+ // Eight at a time: with all of them queued the graphics card had no moment left to draw the page (measured 2026-12-26: six made
+ // the wait for the campus 1.6 s longer on a fast network, eight did not).
+ const made=[];
+ let busy=[];
+ for(const parts of programs){
   const program=gl.createProgram();
-  for(const [kind,head,body] of list.programs[index]){const shader=gl.createShader(kind);gl.shaderSource(shader,list.heads[head]+'\n'+list.bodies[body]);gl.compileShader(shader);gl.attachShader(program,shader)}
-  gl.linkProgram(program);return program;
+  for(const [kind,head,body] of parts){const shader=gl.createShader(kind);gl.shaderSource(shader,heads[head]+'\n'+bodies[body]);gl.compileShader(shader);gl.attachShader(program,shader)}
+  gl.linkProgram(program);gl.flush();made.push(program);busy.push(program);
+  while(busy.length>=8&&performance.now()<until){await wait(4);busy=busy.filter(program=>!done(program))}
+ }
+ while(performance.now()<until&&!made.every(done))await wait(20);
+ // Asking whether each one linked finishes it inside the browser, which is when it goes into the cache (done by now, so
+ // this does not wait); the context is then let go, and the cache keeps the programs.
+ for(const program of made)gl.getProgramParameter(program,gl.LINK_STATUS);
+ const lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();
+ return true;
+};
+// 背景執行 (2026-12-26 老師「試背景執行」): handing the programs to the graphics card held the page for 2 to 3 s, and a tap on the
+// button waited for it. In a worker, and a few at a time, the page stays free (slowest tap .65 -> .2 s, on a fast network 3.4 -> .3 s)
+// and the engine finds the programs in the same cache. Here on the page only where a worker cannot draw.
+const warmSet=(list,indices)=>{
+ if(!indices.length)return Promise.resolve();
+ const data={attributes:list.attributes,extensions:list.extensions,programs:indices.map(index=>list.programs[index]),heads:list.heads,bodies:list.bodies};
+ const here=()=>warmJob(document.createElement('canvas'),data);
+ if(!window.Worker||!window.OffscreenCanvas)return here();
+ return new Promise(resolve=>{
+  let worker=null;
+  const end=done=>{clearTimeout(limit);if(worker)worker.terminate();resolve(done||here())};
+  const limit=setTimeout(()=>end(true),35000); // never keep the campus waiting for it
+  try{
+   worker=new Worker(URL.createObjectURL(new Blob(['const warmJob='+warmJob+';onmessage=event=>warmJob(new OffscreenCanvas(300,150),event.data).catch(()=>false).then(done=>postMessage(done))'],{type:'text/javascript'})));
+   worker.onmessage=event=>end(event.data);
+   worker.onerror=()=>end(false);
+   worker.postMessage(data);
+  }catch(error){end(false)}
  });
- const until=performance.now()+30000;
- const check=()=>{
-  if(performance.now()<until&&!programs.every(program=>gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR)))return setTimeout(check,100);
-  // Asking whether each one linked finishes it inside the browser, which is when it goes into the cache (done by now, so
-  // this does not wait); the context is then let go, and the cache keeps the programs.
-  for(const program of programs)gl.getProgramParameter(program,gl.LINK_STATUS);
-  const lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();
-  resolve();
- };
- check();
-});
+};
 const firstLook=()=>wantBlocks?'block':'real';
 const warmShaders=()=>{
  if(warmed)return warmed;
@@ -763,10 +786,14 @@ const showCountdown=()=>{
 // video played, an iPhone showed the stopped CSS 20 the whole time (老師 2026-11-15). So wait for it, up to VIDEO_WAIT ms.
 const VIDEO_WAIT=2500;
 const videoRunning=(video,round)=>new Promise(resolve=>{
- const done=()=>{clearTimeout(timer);video.removeEventListener('playing',done);if(!video.paused&&video.readyState>=3)round.classList.add('playing');resolve()};
- const timer=setTimeout(done,VIDEO_WAIT);
- video.addEventListener('playing',done);
- if(!video.paused&&video.readyState>=3)done();
+ // Started later than that (a busy phone), the number still appears then; until 2026-12-26 it never did.
+ const show=()=>{
+  if(video.paused||video.readyState<3)return;
+  clearTimeout(timer);video.removeEventListener('playing',show);round.classList.add('playing');resolve();
+ };
+ const timer=setTimeout(resolve,VIDEO_WAIT);
+ video.addEventListener('playing',show);
+ show();
 });
 const reveal=()=>{
  if(landing.classList.contains('hidden'))return;
