@@ -9,14 +9,14 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.36.10｜網頁一打開就按「開始校園冒險」也會馬上有反應；按下後看得到下載進度和倒數">
+<meta name="whats-new" content="0.36.11｜新增「把家的溫暖帶進石門」溫馨家庭聖誕劇情、聖誕老公公驚喜現身與夜晚隱藏彩蛋，以及可存成精美圖片的聖誕專屬證書！">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.10" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.10" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.10" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.10" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.11" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.11" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.11" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.11" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -153,6 +153,24 @@ body.xmas #snowfall{display:block}
 #snowfall i{position:absolute;top:-14px;left:var(--x);width:var(--s);height:var(--s);border-radius:2px;background:#fff;opacity:var(--o);animation:snow-drop var(--d) linear var(--t) infinite}
 @keyframes snow-drop{0%{transform:translate3d(0,-10px,0) rotate(0deg)}50%{transform:translate3d(18px,52vh,0) rotate(180deg)}100%{transform:translate3d(-10px,105vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#snowfall i{animation:none;display:none}}
+/* 溫馨家庭聖誕證書產生器 (2026-12-27): local 1600x1130 festive keepsake card, zero network upload */
+#xmascert{position:fixed;inset:0;z-index:62;display:grid;place-items:center;padding:12px;background:#0c1834c8}
+#xcBox{width:min(100%,640px);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--cream);color:var(--ink);border-radius:18px;padding:18px 20px 0;border:3px solid #c82838;box-shadow:0 10px 0 #5b121c,0 24px 40px -16px #000;outline:none}
+#xcBox h2{margin:0 0 4px;font-size:clamp(20px,1vw + 16px,25px);color:#b8293d}
+.xc-note{margin:0 0 10px;font-size:var(--fs-sm);line-height:1.55;color:#4f6359}
+#xcCanvas{display:block;width:auto;height:auto;max-width:100%;max-height:44vh;margin:0 auto 10px;border-radius:12px;box-shadow:0 6px 18px #0003}
+.xc-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.xc-fields label{display:grid;gap:4px;font-weight:700;font-size:var(--fs-sm);color:#1f6642}
+.xc-fields input{font:inherit;font-size:17px;font-weight:400;padding:8px 11px;border:2px solid #d5c18b;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.xc-fields input:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:#c82838}
+#xcChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#xcChips button{min-height:34px;padding:5px 11px;font-size:13px;font-weight:700;border-radius:999px;border:1.5px solid #c8283880;background:#fff;color:#991f2e;box-shadow:none}
+#xcChips button:hover{background:#fdecee}
+.xc-foot{position:sticky;bottom:0;padding:6px 0 14px;background:var(--cream)}
+#xcMsg{min-height:0;margin:0 0 6px;color:#1f6642;font-size:var(--fs-sm);font-weight:700}
+#xcDownload{background:#c82838;color:#fff;border-color:#9e1c29}#xcClose{background:#e9e1c6;color:var(--ink);border-color:#d6c99f}
+@media(max-width:520px){.xc-fields{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:620px){#xcBox{width:min(100%,940px)}.xc-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}#xcCanvas{max-height:calc(100vh - 140px)}}
 </style>
 </head>
 <body>
@@ -187,7 +205,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 })();
 </script>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.10" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.11" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -236,14 +254,14 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.10" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.11" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.10</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.11</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -265,6 +283,15 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <textarea id="bugWords" maxlength="200" rows="2" placeholder="想多說一點可以寫在這裡（不寫也可以）" aria-label="想多說一點"></textarea>
 <div class="bug-foot"><p id="bugMsg" role="status"></p>
 <div class="sel-actions"><button type="submit" id="bugSend">送出給老師</button><button type="button" class="secondary" id="bugCancel">取消</button></div></div></div></div>
+</form></div>
+<div id="xmascert" class="hidden" role="dialog" aria-modal="true" aria-labelledby="xcTitle"><form id="xcBox" novalidate autocomplete="off" tabindex="-1">
+<h2 id="xcTitle">🎄 製作石門溫馨家庭聖誕證書</h2>
+<p class="xc-note">可以寫上小名和想送給誰，點一下就能存成精裝聖誕賀卡圖片帶回家給家人看（只在你的裝置製作，不會上傳到網路）</p>
+<div class="xc-body"><div><canvas id="xcCanvas" width="1600" height="1130" aria-label="石門溫馨家庭聖誕證書預覽"></canvas></div>
+<div><div class="xc-fields"><label>送給哪位家人<input id="xcRecipient" maxlength="16" placeholder="例如：最愛我的家人"></label><label>我的名字或小名<input id="xcSender" maxlength="14" placeholder="例如：石門暖心小天使"></label></div>
+<div id="xcChips" aria-label="快速套用家人稱呼"></div>
+<div class="xc-foot"><p id="xcMsg" role="status"></p>
+<div class="sel-actions"><button type="submit" id="xcDownload">下載證書圖片（JPG）</button><button type="button" class="secondary" id="xcClose">返回校園</button></div></div></div></div>
 </form></div>
 <script>
 // 最近的程式錯誤 (2026-12-26): kept in this page only, and sent with a 回報問題 when a student presses 送出. The engine reports its own
@@ -489,6 +516,171 @@ return (json,callback)=>{
 };
 })();
 </script>
+<script>
+// 溫馨家庭聖誕證書 (2026-12-27): draws a high-res 1600x1130 festive certificate card locally on <canvas>
+// using system Traditional Chinese fonts so any family name/nickname renders crisply with zero missing glyphs,
+// and saves directly to Photos (iOS Web Share) or JPEG download (desktop/Android). Nothing is sent over the network.
+window.campusXmasCert=(()=>{
+const $=id=>document.getElementById(id);
+const layer=$('xmascert'),box=$('xcBox'),canvas=$('xcCanvas'),sender=$('xcSender'),recipient=$('xcRecipient'),chips=$('xcChips'),dl=$('xcDownload'),msg=$('xcMsg');
+let info=null,answer=null;
+const canShareFile=()=>{try{return !!(navigator.share&&navigator.canShare&&typeof File==='function'&&/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1&&navigator.share&&navigator.canShare))}catch(error){return false}};
+const close=res=>{
+ layer.classList.add('hidden');const done=answer;answer=null;info=null;
+ const c=$('canvas');if(c)c.focus();
+ if(done)done(res);
+};
+for(const kind of ['keydown','keyup','keypress'])box.addEventListener(kind,e=>{e.stopPropagation();if(kind==='keydown'&&e.key==='Escape')close('')});
+$('xcClose').onclick=()=>close('');
+const wrap=(ctx,text,maxW)=>{
+ const lines=[];let cur='';
+ for(const ch of String(text||'')){
+  if(ch==='\n'){lines.push(cur);cur='';continue}
+  if(ctx.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch}else cur+=ch;
+ }
+ if(cur)lines.push(cur);
+ return lines;
+};
+const roundRect=(ctx,x,y,w,h,r)=>{
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+};
+const drawSnowflake=(ctx,cx,cy,r,color)=>{
+ ctx.save();ctx.translate(cx,cy);ctx.strokeStyle=color;ctx.lineWidth=Math.max(2,r*.09);ctx.lineCap='round';
+ for(let i=0;i<6;i++){
+  ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,-r*.62);ctx.lineTo(-r*.22,-r*.82);ctx.moveTo(0,-r*.62);ctx.lineTo(r*.22,-r*.82);ctx.stroke();
+ }
+ ctx.restore();
+};
+const drawStar=(ctx,cx,cy,outerR,innerR,fill)=>{
+ ctx.save();ctx.beginPath();
+ for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2===0?outerR:innerR;ctx[i?'lineTo':'moveTo'](cx+Math.cos(a)*r,cy+Math.sin(a)*r)}
+ ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+};
+const drawSeal=(ctx,cx,cy,r,ring,topTxt,midTxt,botTxt,tilt)=>{
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+ ctx.fillStyle='#fffaf0ee';ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle=ring;ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();
+ ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(0,0,r-11,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=ring;ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='700 '+Math.round(r*.22)+'px "PingFang TC","Microsoft JhengHei",sans-serif';ctx.fillText(topTxt,0,-r*.38);
+ ctx.font='900 '+Math.round(r*(midTxt.length>5?.24:.30))+'px "PingFang TC","Microsoft JhengHei",sans-serif';ctx.fillText(midTxt,0,2);
+ ctx.font='700 '+Math.round(r*.20)+'px "PingFang TC","Microsoft JhengHei",sans-serif';ctx.fillText(botTxt,0,r*.40);
+ ctx.restore();
+};
+const render=()=>{
+ if(!info)return;
+ const W=1600,H=1130;canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');
+ // Festive dark crimson outer frame + pine green inner mat + warm cream paper
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#8f1826');bg.addColorStop(0.5,'#b8293d');bg.addColorStop(1,'#184d35');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Subtle decorative snowflakes on outer red/green border
+ drawSnowflake(ctx,74,74,36,'#ffe8a355');drawSnowflake(ctx,W-74,74,36,'#ffe8a355');
+ drawSnowflake(ctx,74,H-74,36,'#ffe8a355');drawSnowflake(ctx,W-74,H-74,36,'#ffe8a355');
+ // Inner pine border + gold rule + cream paper
+ roundRect(ctx,38,38,W-76,H-76,28);ctx.fillStyle='#1b583c';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#f2cb6c';ctx.stroke();
+ roundRect(ctx,58,58,W-116,H-116,22);ctx.fillStyle='#fff9ed';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#d9a536';ctx.stroke();
+ roundRect(ctx,72,72,W-144,H-144,16);ctx.lineWidth=1.5;ctx.strokeStyle='#d9a53688';ctx.stroke();
+ // Corner snowflakes & holly berries inside paper
+ drawSnowflake(ctx,128,128,28,'#d9a53644');drawSnowflake(ctx,W-128,128,28,'#d9a53644');
+ drawSnowflake(ctx,128,H-128,28,'#1f664233');drawSnowflake(ctx,W-128,H-128,28,'#1f664233');
+ // Top header
+ drawStar(ctx,W/2,126,28,12,'#f2b938');
+ ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ ctx.fillStyle='#1f6642';ctx.font='700 28px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText('桃園市龍潭區石門國民小學・石門心晴校園',W/2,190);
+ ctx.fillStyle='#b8293d';ctx.font='900 58px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText(info.title||'石門・溫馨家庭聖誕證書',W/2,262);
+ // Gold divider with festive dots
+ ctx.strokeStyle='#d9a536';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(220,288);ctx.lineTo(W-220,288);ctx.stroke();
+ for(const dx of [-580,0,580]){ctx.fillStyle='#c82838';ctx.beginPath();ctx.arc(W/2+dx,288,7,0,Math.PI*2);ctx.fill()}
+ // Recipient & Badge pill
+ const rec=(recipient.value||'').trim()||info.default_recipient||'最愛我的家人';
+ const me=(sender.value||'').trim()||info.default_sender||'石門暖心小天使';
+ ctx.textAlign='left';ctx.fillStyle='#352d26';ctx.font='700 32px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText('送給  '+rec+'：',136,356);
+ roundRect(ctx,W-540,312,404,60,30);ctx.fillStyle='#1f6642';ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#fff6d8';ctx.font='800 28px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText('★ '+(info.badge||'石門聖誕傳暖小天使'),W-338,352);
+ // Three warm keepsake cards
+ const cards=[
+  {tag:'家的味道・我最感謝的溫暖時刻',body:info.moment||'',bg:'#fef1df',bar:'#d97736'},
+  {tag:'家的陪伴・想對你說的聖誕祝福',body:info.thanks||'',bg:'#edf7f1',bar:'#247a52'},
+  {tag:'把溫暖帶回家・今天約定做的小行動',body:info.action||'',bg:'#fdeef0',bar:'#c82838'}
+ ];
+ let y=396;
+ for(const card of cards){
+  const ch=142;
+  roundRect(ctx,130,y,W-260,ch,18);ctx.fillStyle=card.bg;ctx.fill();
+  roundRect(ctx,130,y,14,ch,7);ctx.fillStyle=card.bar;ctx.fill();
+  ctx.textAlign='left';ctx.fillStyle=card.bar;ctx.font='800 24px "PingFang TC","Microsoft JhengHei",sans-serif';
+  ctx.fillText(card.tag,166,y+44);
+  ctx.fillStyle='#2e2620';ctx.font='700 31px "PingFang TC","Microsoft JhengHei",sans-serif';
+  const lines=wrap(ctx,card.body,W-330).slice(0,2);
+  lines.forEach((ln,i)=>ctx.fillText(ln,166,y+92+i*38));
+  y+=ch+20;
+ }
+ // Bottom signature & festive seals
+ ctx.textAlign='left';ctx.fillStyle='#352d26';ctx.font='700 31px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText('立約小天使：'+me+'  敬上',136,918);
+ ctx.fillStyle='#5c5449';ctx.font='600 24px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText('完成日期：'+(info.date||''),136,964);
+ ctx.fillStyle='#1f6642';ctx.font='700 24px "PingFang TC","Microsoft JhengHei",sans-serif';
+ ctx.fillText('把石門校園的溫暖帶回家，祝全家聖誕快樂！',136,1006);
+ // Main Santa seal + optional Night Sleigh seal + optional Ambassador seal
+ drawSeal(ctx,W-218,954,86,'#c82838','聖誕老公公','Ho Ho Ho!','溫暖認證',-0.12);
+ let sealX=W-408;
+ if(info.night_secret){drawSeal(ctx,sealX,954,76,'#274b8f','★ 夜晚彩蛋','夜晚雪橇見證','禮堂屋頂秘密',0.09);sealX-=174}
+ if(info.ambassador){drawSeal(ctx,sealX,954,76,'#b87c14','★ 全校奇遇','聖誕奇蹟大使','特級金章',-0.07)}
+};
+sender.oninput=render;recipient.oninput=render;
+box.onsubmit=async e=>{
+ e.preventDefault();if(!info)return;
+ render();
+ const stamp=(info.date||'').replace(/[^0-9]/g,'')||'20261227';
+ const fname='石門聖誕證書_'+stamp+'.jpg';
+ const saveDownload=blob=>{
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  msg.textContent='✓ 已下載「'+fname+'」，快帶回家給家人看吧！';
+  setTimeout(()=>close('saved'),900);
+ };
+ canvas.toBlob(async blob=>{
+  if(!blob){msg.textContent='圖片沒有產生成功，請再試一次';return}
+  if(canShareFile()){
+   try{
+    const file=new File([blob],fname,{type:'image/jpeg'});
+    if(navigator.canShare({files:[file]})){
+     await navigator.share({files:[file],title:'石門溫馨家庭聖誕證書'});
+     msg.textContent='✓ 已存好聖誕證書！';
+     setTimeout(()=>close('saved'),600);
+     return;
+    }
+   }catch(err){if(err&&err.name==='AbortError')return}
+  }
+  saveDownload(blob);
+ },'image/jpeg',0.93);
+};
+return (json,callback)=>{
+ try{info=JSON.parse(json)}catch(error){info={}}
+ answer=callback;msg.textContent='';
+ sender.value='';recipient.value=info.default_recipient||'最愛我的家人';
+ chips.innerHTML='';
+ const list=Array.isArray(info.recipients)&&info.recipients.length?info.recipients:['最愛我的家人','親愛的爸爸媽媽','親愛的阿公阿嬤','辛苦照顧我的人'];
+ for(const label of list){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.onclick=()=>{recipient.value=label;render()};
+  chips.appendChild(b);
+ }
+ dl.textContent=canShareFile()?'存到照片':'下載證書圖片（JPG）';
+ render();
+ layer.classList.remove('hidden');
+ setTimeout(()=>box.focus({preventScroll:true}),30);
+};
+})();
+</script>
 <script src="index.js"></script>
 <script src="campus-audio.js"></script>
 <script>
@@ -561,7 +753,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12148444,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12251888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
