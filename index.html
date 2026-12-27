@@ -9,19 +9,23 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#193e35">
-<meta name="whats-new" content="0.36.11｜新增「把家的溫暖帶進石門」溫馨家庭聖誕劇情、聖誕老公公驚喜現身與夜晚隱藏彩蛋，以及可存成精美圖片的聖誕專屬證書！">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="心晴校園">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest?v=0.36.12">
+<meta name="whats-new" content="0.36.12｜舊平板方塊包瘦身省 10 MB、加入主畫面支援全螢幕 App、新增班級共用平板一鍵「換下一位」全重設，同節課交作業也不用重打座號姓名！">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.11" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.11" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.11" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.11" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.12" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.12" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.12" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.12" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
 <meta property="og:title" content="石門・心晴校園｜走進石門，認識自己">
-<meta property="og:description" content="方塊版石門國小：完成心晴任務、認識自己的性格，還能校園尋寶、導航到每間教室、自己蓋方塊。電腦與手機橫直式都能玩。">
+<meta property="og:description" content="走進方塊版石門國小：體驗心晴任務、地震防災演練、雨天青蛙生命教育、尋找小河馬、五座樓梯導航、自己蓋方塊與聖誕限定下雪點燈和專屬證書！電腦與手機平板都能玩。">
 <meta property="og:url" content="https://cagoooo.github.io/shimen-campus-game/">
 <meta property="og:image" content="https://cagoooo.github.io/shimen-campus-game/og-campus-v0310.png">
 <meta property="og:image:secure_url" content="https://cagoooo.github.io/shimen-campus-game/og-campus-v0310.png">
@@ -31,7 +35,7 @@
 <meta property="og:image:alt" content="石門・心晴校園遊戲宣傳圖：方塊世界的石門校園與方塊人學生。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="石門・心晴校園｜走進石門，認識自己">
-<meta name="twitter:description" content="心晴任務・認識自己・校園尋寶・校園導航・蓋方塊，電腦與手機都能玩。">
+<meta name="twitter:description" content="心晴任務・地震防災・雨天青蛙・找小河馬・五座樓梯導航・聖誕限定專屬證書，電腦與手機平板都能玩。">
 <meta name="twitter:image" content="https://cagoooo.github.io/shimen-campus-game/og-campus-v0310.png">
 <meta name="twitter:image:alt" content="石門・心晴校園遊戲宣傳圖。">
 
@@ -106,6 +110,7 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 #selBox input{font:inherit;font-size:20px;font-weight:400;padding:10px 12px;border:2px solid #cdbd8c;border-radius:12px;background:#fff;color:var(--ink);width:100%;min-width:0}
 #selBox input:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:#7fb7c9}
 #selMsg{min-height:1.5em;margin:0 0 10px;color:#b3412a;font-size:var(--fs-sm);font-weight:700}#selMsg.ok{color:#27695c}
+#selClear{margin:0 0 10px;min-height:38px;padding:6px 12px;font-size:13px;background:#fff;color:#8a4f0c;border:1.5px solid #d6b66f;border-radius:10px;box-shadow:none}
 .sel-actions{display:flex;gap:10px}.sel-actions button{flex:1;min-height:50px;padding:12px;box-shadow:none}
 #selSend{background:var(--amber);border-color:#e3b74f}#selSkip{background:#e9e1c6;color:var(--ink);border-color:#d6c99f}
 /* 回報問題 (2026-12-26): the form over the campus, beside its screenshot on a wide or short screen */
@@ -205,7 +210,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 })();
 </script>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.11" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.12" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -254,14 +259,14 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.11" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.12" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.11</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.12</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -272,6 +277,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <p class="sel-note">老師要登記平時成績，請填你的班級、座號和姓名。只有老師看得到；不想填可以按「略過」。</p>
 <div class="sel-row"><label>班級<input id="selClass" inputmode="numeric" maxlength="10" placeholder="例如 501" enterkeyhint="next"></label><label>座號<input id="selSeat" inputmode="numeric" maxlength="2" placeholder="例如 12" enterkeyhint="next"></label></div>
 <label>姓名<input id="selName" maxlength="12" placeholder="你的名字" enterkeyhint="send"></label>
+<button type="button" id="selClear" class="hidden">不是我，清空重填</button>
 <p id="selMsg" role="status"></p>
 <div class="sel-actions"><button type="submit" id="selSend">送出給老師</button><button type="button" class="secondary" id="selSkip">略過</button></div>
 </form></div>
@@ -390,7 +396,13 @@ const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const test=local||new URLSearchParams(location.search).has('statstest');
 const version=((document.querySelector('.footer-bottom .pill')||{}).textContent||'').replace(/[^0-9.]/g,'');
 const layer=document.getElementById('selform'),form=document.getElementById('selBox'),msg=document.getElementById('selMsg'),send=document.getElementById('selSend');
-const klass=document.getElementById('selClass'),seat=document.getElementById('selSeat'),name=document.getElementById('selName');
+const klass=document.getElementById('selClass'),seat=document.getElementById('selSeat'),name=document.getElementById('selName'),clearBtn=document.getElementById('selClear');
+const MEM_KEY='campus-handin-who';
+const readMem=()=>{try{const d=JSON.parse(sessionStorage.getItem(MEM_KEY)||'null');return d&&d.k&&d.s&&d.n?d:null}catch(error){return null}};
+const saveMem=(k,s,n)=>{try{sessionStorage.setItem(MEM_KEY,JSON.stringify({k,s:String(s),n}))}catch(error){}};
+const clearMem=()=>{try{sessionStorage.removeItem(MEM_KEY)}catch(error){}};
+window.campusSelFormClear=clearMem;
+clearBtn.onclick=()=>{clearMem();klass.value='';seat.value='';name.value='';clearBtn.classList.add('hidden');say('');klass.focus()};
 let card=null,answer=null,id='',busy=false;
 const say=(text,ok)=>{msg.textContent=text;msg.classList.toggle('ok',!!ok)};
 const close=who=>{
@@ -413,7 +425,7 @@ form.onsubmit=event=>{
  busy=true;send.disabled=true;say('送出中…',true);
  fetch(url,{method:'POST',body:JSON.stringify(Object.assign({action:'sel_result',klass:k,seat:s,name:n,id,version,test},card))})
   .then(r=>r.json()).then(res=>{
-   if(res&&res.ok){close(k+' 班 '+s+' 號');return} // the name stays off the card: the game's font may lack its characters
+   if(res&&res.ok){saveMem(k,s,n);close(k+' 班 '+s+' 號');return} // the name stays off the card: the game's font may lack its characters
    busy=false;send.disabled=false;say((res&&res.message)||'沒有送成功，請再按一次「送出給老師」');
   }).catch(()=>{busy=false;send.disabled=false;say('網路好像不穩，請再按一次「送出給老師」')});
 };
@@ -426,12 +438,14 @@ return (json,callback)=>{
  const kind=card&&card.action==='quake_result'?'quake':card&&card.action==='frog_result'?'frog':'sel';
  document.getElementById('selTitle').textContent={quake:'把過關證書交給老師',frog:'把青蛙觀察筆記交給老師',sel:'把性格卡交給老師'}[kind];
  form.querySelector('.sel-note').textContent='老師要登記'+{quake:'地震防災演練',frog:'雨天青蛙觀察',sel:'平時成績'}[kind]+'，請填你的班級、座號和姓名。只有老師看得到；不想填可以按「略過」。';
- answer=callback;busy=false;send.disabled=false;say('');
+ answer=callback;busy=false;send.disabled=false;
  // One code per hand-in: a retry after a lost answer is written once (backend/gas/SelResult.gs).
  id=Math.random().toString(36).slice(2,10).padEnd(8,'0')+Math.random().toString(36).slice(2,6);
- klass.value='';seat.value='';name.value='';
+ const mem=readMem();
+ if(mem){klass.value=mem.k;seat.value=mem.s;name.value=mem.n;clearBtn.classList.remove('hidden');say('已帶入剛才填過的班級座號，換同學請按「不是我，清空重填」',true)}
+ else{klass.value='';seat.value='';name.value='';clearBtn.classList.add('hidden');say('')}
  layer.classList.remove('hidden');
- setTimeout(()=>klass.focus(),50);
+ setTimeout(()=>(mem?send:klass).focus(),50);
 };
 })();
 </script>
@@ -753,7 +767,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12251888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12256176,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
@@ -893,8 +907,14 @@ const beginLoad=()=>{
   sizes[pack+tag]=sizes[pack];
   const files=[engine.init(exe),engine.preloadFile(pack+tag,pack)];
   if(wantBlocks){
-   sizes['blocks.pck'+tag]=16816284; // approximate size for progress; loading never waits for the version list
-   files.push(engine.preloadFile('blocks.pck'+tag,'blocks.pck'));
+   if(lite<2){
+    sizes['blocks.pck'+tag]=11950000; // fine voxel campus (~11.7 MB); normal devices skip blocks_lite.pck
+    files.push(engine.preloadFile('blocks.pck'+tag,'blocks.pck'));
+   }
+   if(lite>=1){
+    sizes['blocks_lite.pck'+tag]=4860000; // coarse far + fine ground (~4.8 MB); old iPads (lite=2) load ONLY this!
+    files.push(engine.preloadFile('blocks_lite.pck'+tag,'blocks_lite.pck'));
+   }
   }
   return Promise.all(files);
  }).then(()=>{loaded=true;clearInterval(stall);if(!lite)cdVideo.preload='auto';preBoot()}); // the countdown video waits, so it does not slow the campus
@@ -903,7 +923,7 @@ const beginLoad=()=>{
 };
 versionInfo.then(info=>{
  if(!info||!info.download_bytes)return;
- const cubes=wantBlocks?(info.blocks_bytes||0):0;
+ const cubes=wantBlocks?((lite<2?(info.blocks_bytes||0):0)+(lite>=1?(info.blocks_lite_bytes||0):0)):0;
  downloadMB=Math.max(1,Math.round((info.download_bytes+cubes)/1e6));
  loadMB=Math.max(1,Math.round(((info.preload_bytes||info.download_bytes)+cubes)/1e6));
  if(!loading&&!start.disabled)say('第一次開啟約需下載 '+downloadMB+' MB，建議使用 Wi-Fi；之後再開通常快很多。');

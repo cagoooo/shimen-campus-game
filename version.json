@@ -1,8 +1,9 @@
 ﻿{
-    "version":  "0.36.11",
-    "download_bytes":  23156928,
-    "preload_bytes":  20482525,
-    "blocks_bytes":  14604053,
+    "version":  "0.36.12",
+    "download_bytes":  23160935,
+    "preload_bytes":  20486532,
+    "blocks_bytes":  10224144,
+    "blocks_lite_bytes":  4390252,
     "files":  {
                   "og-campus-v0310.png":  {
                                               "bytes":  349905,
@@ -84,10 +85,10 @@
                                                  "bytes":  144000,
                                                  "sha256":  "3700aab82f656ed8f0cab425af4b9a64c7ee24a3985acb2b997ec76f53063df1"
                                              },
-                  "index.audio.worklet.js":  {
-                                                 "bytes":  7298,
-                                                 "sha256":  "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
-                                             },
+                  "manifest.webmanifest":  {
+                                               "bytes":  684,
+                                               "sha256":  "c7fbb5e89540a662a723c1b2abe256d89b29287b5faf73a7b408fd6094a53b77"
+                                           },
                   "photos/courtyard_play.webp":  {
                                                      "bytes":  196962,
                                                      "sha256":  "4c54583aa1a5237f9f2c974423c0b6b09f337263be0a92a1ca46e73c9e0491f4"
@@ -109,12 +110,12 @@
                                                  "sha256":  "a98005e36fcd24696fb414230e5d4f15b58c6f5194fa3c7bebaad20c98b9af4d"
                                              },
                   "sw.js":  {
-                                "bytes":  4725,
-                                "sha256":  "6077e98537827ae68fb928e0a761bca73f11a12944dbf1a4508b12c3ad0f1d43"
+                                "bytes":  4811,
+                                "sha256":  "6db8d6806c1b09d54086bf70b3f7b0d22d02be3f8ce8df082538b08dad4d3300"
                             },
                   "shaders.json":  {
                                        "bytes":  1531682,
-                                       "sha256":  "e27313c61d45229f6792ba094e52c7b8fcbefe7a7ab411e81b19f552e302b26a"
+                                       "sha256":  "8181e7878bdbf380fee827493f74680f827054938aa97f2571833038d8d50a7e"
                                    },
                   "photos/sky_center.webp":  {
                                                  "bytes":  165794,
@@ -145,10 +146,10 @@
                                    "gzip":  68740,
                                    "bytes":  279815
                                },
-                  "photos/stairs_jiaowu.webp":  {
-                                                    "bytes":  112256,
-                                                    "sha256":  "a1f9f05a21ef097950ee2c223a83ec16cc8277c18959fd88f1f1b4d7c4ea1f48"
-                                                },
+                  "index.audio.worklet.js":  {
+                                                 "bytes":  7298,
+                                                 "sha256":  "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+                                             },
                   "landing-people-xmas.webp":  {
                                                    "bytes":  22556,
                                                    "sha256":  "76d92d3e37436697edb468d4579d45d878a6734e962052fb111b6ca7e048a526"
@@ -169,6 +170,11 @@
                                              "bytes":  678705,
                                              "sha256":  "b6f5877f28876e977b554f8ececa33579e69aa69e17a7d1dff0a120670430cdb"
                                          },
+                  "blocks_lite.pck":  {
+                                          "sha256":  "00e66dda46397fa3db3eda4e9c69d5868a5534d944f9de73504e45ab7bf93cc7",
+                                          "gzip":  4390252,
+                                          "bytes":  4874140
+                                      },
                   "landing-nav.webp":  {
                                            "bytes":  7872,
                                            "sha256":  "c3446dfee74275ddd72f3fba759bc81fb61ede04ab0098adf56b656f261a7530"
@@ -178,9 +184,9 @@
                                                   "sha256":  "bbb941338b1830d35dff037801a8ba6c1f343a22a60d60feb56b454272a05df2"
                                               },
                   "index.pck":  {
-                                    "sha256":  "631c59cc06fac966f2bc5747afd241f42eda68ec5ea5f0d8f8a81a3cff4d3cb6",
-                                    "gzip":  10299494,
-                                    "bytes":  12251888
+                                    "sha256":  "7b79925cab3fd6821c2d3488ca847e5ed8958fcd98fe39eb1f1a8bc4fd139820",
+                                    "gzip":  10303501,
+                                    "bytes":  12256176
                                 },
                   "landing-night.webp":  {
                                              "bytes":  67666,
@@ -214,9 +220,13 @@
                                                "bytes":  10854,
                                                "sha256":  "c1b3a356b1c3feca9882d828682c7ab7748d984bcbfc593c0cb5d66508a82357"
                                            },
+                  "photos/stairs_jiaowu.webp":  {
+                                                    "bytes":  112256,
+                                                    "sha256":  "a1f9f05a21ef097950ee2c223a83ec16cc8277c18959fd88f1f1b4d7c4ea1f48"
+                                                },
                   "index.html":  {
-                                     "bytes":  100492,
-                                     "sha256":  "3b52df96e9e3dfca7ad442930095dcfefe52ce7375d03edfce8102bde3c55b17"
+                                     "bytes":  102265,
+                                     "sha256":  "a4d4446a93d6bf2f07e2e0ba89ede09f0b21e79f688b9484ac7fb663e8991da0"
                                  },
                   "index.wasm":  {
                                      "sha256":  "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -240,9 +250,9 @@
                                                    "sha256":  "68d381cab3ef34f581b23320cbd976905af9f9ca630f13399b0d656b3b02b6dc"
                                                },
                   "blocks.pck":  {
-                                     "sha256":  "b91a71962b4d24a9e909c1b414b540017571b22917d91e1e565242612e98b468",
-                                     "gzip":  14604053,
-                                     "bytes":  16816284
+                                     "sha256":  "2089b7a4e529c125461d0dafc2f97358c00d770cdf5919e1a650a9289f33033c",
+                                     "gzip":  10224144,
+                                     "bytes":  11953108
                                  },
                   "photos/roundabout.webp":  {
                                                  "bytes":  217920,

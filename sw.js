@@ -4,7 +4,8 @@
    whose content did not change is served from here, a changed one is fetched, checked against the hash and stored.
    HTML and version.json always come from the network; music and video (range requests) are left to the browser. */
 const CACHE = 'shimen-campus-files-v1';
-const KEEP = /\.(wasm|pck|js|webp|png|woff2)$/;
+const KEEP = /\.(wasm|pck|js|webp|png|woff2|webmanifest)$/;
+const KEEP_NAMES = new Set(['shaders.json']);
 let manifest = null, manifestAt = 0;
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -39,7 +40,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url), base = scope();
   if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return;
   const name = decodeURIComponent(url.pathname.slice(base.pathname.length));
-  if (!KEEP.test(name) || name === 'sw.js') return;
+  if ((!KEEP.test(name) && !KEEP_NAMES.has(name)) || name === 'sw.js') return;
   event.respondWith(serve(event, url, name));
 });
 
