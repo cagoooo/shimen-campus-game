@@ -12,15 +12,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="心晴校園">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=0.36.16">
-<meta name="whats-new" content="0.36.16｜探索、挑戰和設定分區更好找！新增校舍篩選、導航進度和遊具金星收藏冊，手機操作與心晴性格卡也換新裝了">
+<link rel="manifest" href="manifest.webmanifest?v=0.36.17">
+<meta name="whats-new" content="0.36.17｜角色、拍照、心晴護照和生態探索換新裝！建造可復原，換同學前請長按確認">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.16" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.16" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.16" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.16" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.17" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.17" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.17" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.17" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -176,6 +176,23 @@ body.xmas #snowfall{display:block}
 #xcDownload{background:#c82838;color:#fff;border-color:#9e1c29}#xcClose{background:#e9e1c6;color:var(--ink);border-color:#d6c99f}
 @media(max-width:520px){.xc-fields{grid-template-columns:1fr}}
 @media(orientation:landscape) and (max-height:620px){#xcBox{width:min(100%,940px)}.xc-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}#xcCanvas{max-height:calc(100vh - 140px)}}
+/* 跟著小學生走進校園，下載比例來自引擎回報 */
+.campus-path{position:relative;isolation:isolate;height:36px;margin:0 14px 4px;color:#fff6dc;pointer-events:none}
+.campus-path .walk{position:absolute;left:var(--trip,0%);bottom:0;width:25px;height:34px;margin-left:-12px;transition:left .32s ease-out;z-index:1;filter:drop-shadow(0 2px 1px #0c312c)}
+.campus-path .stop{position:absolute;bottom:0;width:42px;height:32px;opacity:.33;transition:opacity .4s,transform .4s;transform:translateY(3px)}
+.campus-path .stop.here{opacity:1;transform:none}
+.campus-path .stop:nth-child(1){left:9%}.campus-path .stop:nth-child(2){left:46%}.campus-path .stop:nth-child(3){right:0}
+.campus-path .leg{animation:step-path .42s steps(2) infinite alternate;transform-origin:50% 80%}
+@keyframes step-path{to{transform:translateX(1px) scaleX(.6)}}
+.campus-path.arrived .leg{animation:none}
+#trailTip{font-size:clamp(14px,2.3vmin,18px);color:#ffdd88;max-width:31em;margin:5px auto;line-height:1.5}
+#countdown{--dial:min(46vmin,360px);padding:12px;overflow:auto}
+#countdown .campus-path{width:min(75vw,410px);border-bottom:4px solid #7cbaa5}
+#countdown .campus-path:before{content:"";position:absolute;left:0;bottom:-4px;height:4px;width:var(--trip,0%);background:#ffcd58;transition:width .32s}
+@media(max-height:440px){#countdown{--dial:min(34vmin,148px);gap:2px}#countdown .cd-title{margin:0}#trailTip{max-width:88vw}#countdown .campus-path{height:32px}}
+@media(max-height:285px){#trailTip{display:none}}
+@media(prefers-reduced-motion:reduce){.campus-path .leg{animation:none}.campus-path .stop,.campus-path .walk,#countdown .campus-path:before{transition:none}}
+@media(prefers-reduced-motion:no-preference){#canvas.arrive{animation:campus-arrival .36s ease-out}@keyframes campus-arrival{from{opacity:.57}to{opacity:1}}}
 </style>
 </head>
 <body>
@@ -209,8 +226,14 @@ paint();
 return {state:()=>on()?'1':'0',remember,paint,period};
 })();
 </script>
+<template id="pathArt"><div class="campus-path" aria-hidden="true">
+<svg class="stop" viewBox="0 0 42 32"><path fill="#efd2a3" d="M5 9h6v23H5zm26 0h6v23h-6z"/><path fill="#eb8755" d="M1 6h40v6H1z"/><path fill="#ffdf89" d="M10 10h22v6H10z"/></svg>
+<svg class="stop" viewBox="0 0 42 32"><path fill="#eac884" d="M9 18h4v14H9zm20 0h4v14h-4z"/><path fill="#6cc398" d="M2 8h18v15H2zM6 3h10v6H6zm16 10h18v11H22zm4-6h10v7H26z"/></svg>
+<svg class="stop" viewBox="0 0 42 32"><path fill="#ffe3a4" d="M2 12h38v20H2z"/><path fill="#ec7142" d="M0 9h42v5H0zm13-6h16v6H13z"/><path fill="#225d58" d="M6 18h7v7H6zm23 0h7v7h-7zm-12 1h8v13h-8z"/><circle fill="#fff" cx="21" cy="10" r="4"/></svg>
+<svg class="walk" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="leg" fill="#fff" d="M2 13h3v4H2zm5 0h3v4H7z"/><path fill="#24aa82" d="M2 11h8v4H2z"/><path fill="#ffcf48" d="M2 7h8v5H2z"/><path fill="#ffdaad" d="M2 2h9v5H2zM0 9h2v3H0zm10-1h2v3h-2z"/><path fill="#302d35" d="M2 0h7v1h2v2H4v3H1V1h1zm6 4h1v1H8z"/><path fill="#f27c50" d="M0 7h3v4H0z"/></svg>
+</div></template>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.16" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.17" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -251,7 +274,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <section><h2>📱 手機・平板遊玩</h2><ul>
 <li>左半邊<em>拖曳</em>移動，右側<em>滑動</em>環視</li>
 <li>上方「視角」切換第一人稱，右下「蹲下」蹲低走路</li>
-<li>「建造」後<em>點一下</em>放方塊、<em>按住</em>拆掉</li>
+<li>「建造」後<em>點一下</em>預覽放置、<em>長按</em>預覽拆除，再按工具列確認</li>
 <li>走到角色身邊就會自動對話</li>
 <li>「暫停」選單的「地震防災」練習地震避難</li>
 </ul></section>
@@ -259,16 +282,16 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.16" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.17" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.16</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.17</span></div>
 </footer>
-<div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
+<div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p id="trailTip"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
 <div id="help" class="hidden"><button id="restart">重新載入</button></div>
 <div id="lost" class="hidden" role="alert"><div class="lost-box"><p id="lostText"></p><p id="lostWhy" class="lost-why"></p><button id="lostReload" class="hidden">重新載入</button></div></div>
@@ -767,7 +790,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12431972,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12621020,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
@@ -797,11 +820,30 @@ let downloadMB=0,loadMB=0,started=false,ready=false,launched=false,loaded=false,
 let t0=0,changed=0,last=-1,slow=false,downloadFinished=false;
 const wait=s=>s<10?'不到 10 秒':s<60?'約剩 '+Math.max(10,Math.round(s/5)*5)+' 秒':'約剩 '+Math.round(s/60)+' 分鐘';
 // Progress counts the engine (wasm) and game data (pck); the music streams after the campus opens.
+const paths=[progress,document.getElementById('trailTip')].map(anchor=>{
+ const path=document.getElementById('pathArt').content.firstElementChild.cloneNode(true);
+ anchor.before(path);return path;
+});
+const loadingTips=['從校門出發，找找看魚形座椅在哪裡','想去某間教室？輸入教室編號就能找到','打開校園尋寶，金色那一列就是下一關','雨天到校園走走，看看能找到哪些青蛙','拍照時可以隱藏人物，單獨收藏校園風景'];
+const trailTip=document.getElementById('trailTip');
+trailTip.textContent=loadingTips[Math.floor(Math.random()*loadingTips.length)];
+let lastTrip=-1;
+function showTrip(f){
+ const pct=Math.min(100,Math.max(0,Math.floor(f*100)));
+ if(pct===lastTrip)return;
+ lastTrip=pct;
+ for(const path of paths){
+  path.style.setProperty('--trip',pct+'%');
+  path.classList.toggle('arrived',pct===100);
+  path.querySelectorAll('.stop').forEach((el,i)=>el.classList.toggle('here',pct>=[12,50,95][i]));
+ }
+}
+showTrip(0);
 config.onProgress=(current,total)=>{
  if(!total||broken)return;
  const now=performance.now(),f=Math.min(1,current/total);
  if(current!==last){last=current;changed=now;slow=false}
- progress.classList.remove('hidden');progress.value=f;
+ progress.classList.remove('hidden');progress.value=f;showTrip(f);
  const elapsed=(now-t0)/1000,eta=f>.03&&elapsed>2?elapsed*(1-f)/f:0,percent=Math.floor(f*100)+'%';
  document.getElementById('cdPct').textContent=percent;
  document.getElementById('cdLine').textContent=f>=1?'下載好了，正在打開校園…':(loadMB?'約 '+Math.round(f*loadMB)+'／'+loadMB+' MB':'正在下載')+(eta?'・'+wait(eta):'');
@@ -900,7 +942,7 @@ const beginLoad=()=>{
  mark('下載');
  warmShaders();
  t0=changed=performance.now();progress.max=1;progress.value=0;
- stall=setInterval(()=>{if(!loaded&&!slow&&performance.now()-changed>20000){slow=true;say(downloadFinished?'正在準備遊戲引擎，第一次開啟可能需要多一點時間…':'校園資料仍在載入，請稍候；若長時間沒有進展，可檢查網路。')}},5000);
+ stall=setInterval(()=>{if(!loaded&&!slow&&performance.now()-changed>20000){slow=true;trailTip.textContent=downloadFinished?'正在準備 3D 畫面，請留在這個分頁':'下載暫時沒有進展，請檢查網路連線';say(downloadFinished?'正在準備遊戲引擎，第一次開啟可能需要多一點時間…':'校園資料仍在載入，請稍候；若長時間沒有進展，可檢查網路。')}},5000);
  loading=cabinet.then(()=>{
   // Start the engine and main pack while the version list is still arriving.
   const sizes=engine.config.fileSizes,tag=release?'?v='+release:'';
@@ -917,7 +959,7 @@ const beginLoad=()=>{
    }
   }
   return Promise.all(files);
- }).then(()=>{loaded=true;clearInterval(stall);if(!lite)cdVideo.preload='auto';preBoot()}); // the countdown video waits, so it does not slow the campus
+ }).then(()=>{loaded=true;showTrip(1);clearInterval(stall);if(!lite)cdVideo.preload='auto';preBoot()}); // the countdown video waits, so it does not slow the campus
  loading.catch(lost);
  return loading;
 };
@@ -1009,7 +1051,7 @@ const videoRunning=(video,round)=>new Promise(resolve=>{
 });
 const reveal=()=>{
  if(landing.classList.contains('hidden'))return;
- landing.classList.add('hidden');window.campusBehind=false;mark('校園裡');document.getElementById('canvas').focus();
+ landing.classList.add('hidden');document.getElementById('canvas').classList.add('arrive');window.campusBehind=false;mark('校園裡');document.getElementById('canvas').focus();
  window.campusStats.begin(); // a visit counts when the campus is shown, not when it got ready behind this page
  cdVideo.pause();prepVideo.pause();
 };
