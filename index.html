@@ -12,15 +12,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="心晴校園">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=0.36.19">
-<meta name="whats-new" content="0.36.19｜跟著導覽探索校園，收藏性格卡，在學習成果中心查看交件進度！">
+<link rel="manifest" href="manifest.webmanifest?v=0.36.20">
+<meta name="whats-new" content="0.36.20｜自訂快捷列、接續冒險、觀景與教師投影，掃描課堂 QR 碼直接進入活動！">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.19" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.19" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.19" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.19" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.20" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.20" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.20" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.20" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -316,10 +316,153 @@ html[data-sky] .read-contrast #landing{background:#0b1630}
 .read-reduced *,.read-reduced *:after,.read-reduced *:before{animation:none!important;transition:none!important}
 .read-reduced #snowfall{display:none}
 @media(prefers-reduced-motion:reduce){#selMsg.handed{animation:none}}
+
+#classShare{padding:0;border:0;border-radius:20px;color:#123d39;background:#fff9e8;width:min(94vw,930px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);margin:auto;overscroll-behavior:contain;box-shadow:0 8px #133c38;touch-action:pan-y}
+#classShare::backdrop{background:#052b39cf}
+#classShare .cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:clamp(12px,2.5vw,28px);align-items:center}
+#classShare :is(select,input){font:inherit;color:#133d38;background:#fff;padding:8px 10px;width:100%;min-height:46px;border:2px solid #96b5a9;border-radius:9px}
+#classShare .cs-left{min-width:0;font-size:18px}
+#classShare h2{color:#fff;background:#175950;padding:12px 16px;margin:0 0 12px;font-size:clamp(21px,3vw,30px);border-radius:10px}
+#classShare label{display:block;margin-top:12px;font-size:16px;font-weight:bold}
+#classShare canvas{width:min(100%,46vh,420px);height:auto;image-rendering:pixelated;aspect-ratio:1;background:white;border-radius:12px}
+#classShare .cs-code{display:flex;align-items:center;flex-direction:column;min-width:0;text-align:center}
+#classShare .cs-code strong{font-size:clamp(19px,2.6vw,26px);line-height:1.3;overflow-wrap:anywhere}
+#classShare .cs-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#classShare button{background:#f9c551;border:0;border-bottom:4px solid #c78827;color:#183631;min-height:46px;padding:5px;font-size:16px;line-height:1.2;border-radius:10px;cursor:pointer}
+#classShare .cs-mild{background:#d8efe5;border-color:#97c6b4}
+#classShare #csLink{font-size:14px;margin-top:12px}
+#csStatus{margin:8px 0 0;min-height:1.5em;font-size:15px}
+#classShare.large{width:min(96vw,1040px)}
+#classShare.large .cs-grid{display:flex;flex-direction:column-reverse;gap:12px}
+#classShare.large canvas{width:min(85vw,72dvh)}
+#classShare.large .cs-left{display:none}
+#classShare:not(.large) #csSmall{display:none}
+#csSmall{width:100%;max-width:320px;margin-top:10px}
+#classShare [hidden]{display:none!important}
+@media(max-width:640px) and (orientation:portrait){#classShare .cs-grid{grid-template-columns:1fr;gap:10px}#classShare canvas{width:min(68vw,34dvh)}#classShare label{margin-top:4px}#classShare h2{margin-bottom:4px}}
+@media(max-height:480px) and (orientation:landscape){#classShare .cs-grid{gap:10px;padding:10px}#classShare canvas{width:min(95%,62dvh)}#classShare h2{font-size:18px;padding:6px;margin:0}#classShare label{margin-top:4px}#classShare .cs-code{position:sticky;top:8px;align-self:start}#classShare #csLink{margin-top:4px}#classShare.large canvas{width:58dvh}}
+#csNotice{position:fixed;z-index:104;top:8%;left:50%;transform:translateX(-50%);color:white;background:#104842;padding:12px 20px;border-radius:10px;font-size:20px;text-align:center;pointer-events:none}
 </style>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="石門校園 3D 遊戲">您的瀏覽器不支援遊戲畫布，請使用新版 Chrome、Edge 或 Safari。</canvas>
+
+<dialog id="classShare" aria-labelledby="csTitle">
+ <div class="cs-grid">
+  <div class="cs-left">
+   <h2 id="csTitle">課堂任務分享</h2>
+   <label>想和同學分享什麼？<select id="csType"><option>課堂任務</option><option>指定教室</option><option>校園景點</option><option>主題導覽</option></select></label>
+   <label>選擇內容<select id="csItem"></select></label>
+   <input id="csLink" readonly aria-label="任務網址">
+   <div class="cs-tools">
+    <button id="csCopy">複製網址</button><button id="csSave">下載 QR 碼</button>
+    <button id="csLarge" class="cs-mild">放大展示</button><button id="csClose" class="cs-mild">回遊戲</button>
+   </div>
+   <p id="csStatus" role="status">只分享活動與地點代碼</p>
+  </div>
+  <div class="cs-code"><strong id="csName"></strong><canvas id="csQR" width="820" height="820" aria-label="掃描進入課堂任務"></canvas><button id="csSmall">返回分享選單</button></div>
+ </div>
+</dialog>
+<div id="csNotice" hidden role="status"></div>
+<script>
+// 課堂任務採固定長度上限的 ASCII 網址，在裝置內產生 QR Code 4-L，沒有第三方請求
+(()=>{
+const get=id=>document.getElementById(id),d=get('classShare'),picker=get('csItem'),type=get('csType'),qr=get('csQR'),link=get('csLink'),status=get('csStatus');
+function paint(text){
+ const n=33,m=Array.from({length:n},()=>Array(n).fill(null)),set=(x,y,v)=>{if(x>=0&&y>=0&&x<n&&y<n)m[y][x]=!!v};
+ if(text.length>78||/[^\x20-\x7e]/.test(text))throw Error('網址長度不符');
+ for(const [cx,cy] of [[3,3],[n-4,3],[3,n-4],[26,26]]){
+  const a=cx===26&&cy===26,r=a?2:4;
+  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
+   const dist=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,a?dist!==1:dist!==4&&dist!==2);
+  }
+ }
+ for(let i=8;i<n-8;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ // L 級，遮罩 0，固定格式資訊
+ const bit=i=>(0x77c4>>i)&1;
+ for(let i=0;i<=5;i++)set(8,i,bit(i));
+ set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+ for(let i=9;i<15;i++)set(14-i,8,bit(i));
+ for(let i=0;i<8;i++)set(n-i-1,8,bit(i));
+ for(let i=8;i<15;i++)set(8,n-15+i,bit(i));
+ set(8,n-8,1);
+ const bytes=[0x40|(text.length>>4)];let tail=(text.length&15)<<4;
+ for(const c of text){const code=c.charCodeAt(0);bytes.push(tail|(code>>4));tail=(code&15)<<4}
+ bytes.push(tail);for(let i=0;bytes.length<80;i++)bytes.push(i%2?17:236);
+ function mul(a,b){let v=0;for(;b;b>>=1){if(b&1)v^=a;a=a&128?(a<<1)^285:a<<1}return v}
+ let g=[1],root=1;
+ for(let k=0;k<20;k++){
+  let p=Array(g.length+1).fill(0);
+  g.forEach((v,i)=>{p[i]^=v;p[i+1]^=mul(v,root)});
+  g=p;root=mul(root,2);
+ }
+ const parity=Array(20).fill(0);
+ for(const byte of bytes){const a=parity.shift()^byte;parity.push(0);for(let j=0;j<20;j++)parity[j]^=mul(g[j+1],a)}
+ bytes.push(...parity);
+ let index=0,up=true;
+ for(let x=n-1;x>=1;x-=2){
+  if(x===6)x--;
+  for(let i=0;i<n;i++)for(let dx=0;dx<2;dx++){
+   let y=up?n-1-i:i,u=x-dx;
+   if(m[y][u]!==null)continue;
+   const v=((bytes[index>>3]||0)>>(7-(index&7)))&1;
+   set(u,y,v^((u+y)%2===0));index++;
+  }
+  up=!up;
+ }
+ const ctx=qr.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,820,820);ctx.fillStyle='#09292c';
+ m.forEach((row,y)=>row.forEach((v,x)=>{if(v)ctx.fillRect((x+4)*20,(y+4)*20,20,20)}));
+}
+let sets=[];
+function render(){
+ const code=picker.value;
+ if(!/^(sel|quake|frog|hunt|build|r-C[0-9]{3}|s-[a-z0-9_]{1,22}|t-[0-4])$/.test(code))return;
+ link.value='https://cagoooo.github.io/shimen-campus-game/?lesson='+code;
+ status.textContent='只分享活動與地點代碼';
+ get('csName').textContent=picker.selectedOptions[0].textContent;
+ paint(link.value);
+}
+function options(){
+ const set=sets[type.selectedIndex];
+ picker.replaceChildren(...set.map(([id,title])=>new Option(title,id)));render();
+}
+picker.onchange=render;type.onchange=options;
+window.campusLessonShare=json=>{
+ sets=JSON.parse(json);type.selectedIndex=0;options();d.classList.remove('large');d.showModal();d.scrollTop=0;type.focus();
+};
+get('csSave').onclick=()=>{const a=document.createElement('a');a.download='石門校園-'+picker.value+'.png';a.href=qr.toDataURL('image/png');a.click();status.textContent='已準備圖片，請查看下載項目'};
+get('csCopy').onclick=async()=>{const url=link.value;try{await navigator.clipboard.writeText(url);if(url===link.value)status.textContent='已複製，可貼到班級群組'}catch{link.focus();link.select();status.textContent='請長按或用 Ctrl+C 複製網址'}};
+get('csClose').onclick=()=>d.close();
+d.addEventListener('close',()=>get('canvas').focus());
+function more(on){d.classList.toggle('large',on);d.scrollTop=0;get(on?'csSmall':'csLarge').focus({preventScroll:true})}
+get('csSmall').onclick=()=>more(false);
+get('csLarge').onclick=()=>more(true);
+d.addEventListener('cancel',e=>{if(d.classList.contains('large')){e.preventDefault();more(false)}});
+for(const key of ['keydown','keyup','pointerdown','pointerup','touchstart','touchend','wheel'])d.addEventListener(key,e=>e.stopPropagation());
+let timer;
+window.campusProjectFull=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ }catch{
+  const el=get('csNotice');el.textContent='無法切換全螢幕，可繼續使用目前畫面';el.hidden=false;
+  clearTimeout(timer);timer=setTimeout(()=>{el.hidden=true},3200);
+ }
+};
+window.campusProjectGuard=callback=>{
+ if(!window.campusProjecting)return false;
+ const el=get('csNotice');el.textContent='投影中，請結束投影後再填寫個人資料';el.hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2600);
+ queueMicrotask(()=>callback(''));return true;
+};
+window.campusLessonCode=()=>{
+ const url=new URL(location.href),value=url.searchParams.get('lesson')||'';
+ if(value){url.searchParams.delete('lesson');try{history.replaceState(history.state,'',url)}catch{}}
+ return value;
+};
+})();
+</script>
+
 <script>
 // 聖誕節風格 (2026-12-25；只記到這一季 2026-12-26): on from Taiwan's Dec 20 to Jan 5. The toggle here and 聖誕：開／關 in the game's menu share
 // this one setting. A press is kept together with the stretch of the calendar it was made in (this Christmas, or the months between
@@ -356,7 +499,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <svg class="walk" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="leg" fill="#fff" d="M2 13h3v4H2zm5 0h3v4H7z"/><path fill="#24aa82" d="M2 11h8v4H2z"/><path fill="#ffcf48" d="M2 7h8v5H2z"/><path fill="#ffdaad" d="M2 2h9v5H2zM0 9h2v3H0zm10-1h2v3h-2z"/><path fill="#302d35" d="M2 0h7v1h2v2H4v3H1V1h1zm6 4h1v1H8z"/><path fill="#f27c50" d="M0 7h3v4H0z"/></svg>
 </div></template>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.19" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.20" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -408,14 +551,14 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.19" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.20" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.19</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.20</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p id="trailTip"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -679,6 +822,7 @@ form.onsubmit=event=>{
   }).catch(()=>{clearTimeout(timer);setBusy(false);say('還沒收到確認，請保留這個畫面，連線後再按「送出給老師」')});
 };
 return (json,callback)=>{
+ if(window.campusProjectGuard?.(callback))return;
  // Already open (the student pressed 交給老師 before the campus opened it by itself): what has been typed stays.
  if(!layer.classList.contains('hidden')){answer=callback;return}
  try{card=JSON.parse(json)}catch(error){card={}}
@@ -827,6 +971,7 @@ form.onsubmit=event=>{
  }).catch(()=>{clearTimeout(timer);setBusy(false);say('網路好像不穩，請再按一次「送出給老師」')});
 };
 return (json,callback)=>{
+ if(window.campusProjectGuard?.(callback))return;
  try{info=JSON.parse(json)}catch(error){info={}}
  answer=callback;busy=false;send.disabled=false;ring=null;picture=null;say('');
  // One code per report: a retry after a lost answer is written once (backend/gas/BugReport.gs).
@@ -996,6 +1141,7 @@ box.onsubmit=async e=>{
  },'image/jpeg',0.93);
 };
 return (json,callback)=>{
+ if(window.campusProjectGuard?.(callback))return;
  try{info=JSON.parse(json)}catch(error){info={}}
  answer=callback;msg.textContent='';
  sender.value='';recipient.value=info.default_recipient||'最愛我的家人';
@@ -1085,14 +1231,16 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12771956,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12844608,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
 let wantBlocks=true;try{wantBlocks=localStorage.getItem('campus-style')!=='real'}catch(error){}
 // ?look=real opens in the realistic look whatever was saved (tools/record_web_shaders.py records its shaders that way).
 const forceReal=new URLSearchParams(location.search).get('look')==='real';
+const shareBuild=new URLSearchParams(location.search).get('lesson')==='build';
 if(forceReal)wantBlocks=false;
+if(shareBuild)wantBlocks=true;
 const release=(document.querySelector('link[rel="icon"]').getAttribute('href').split('v=')[1]||'');
 // 書包置物櫃 (sw.js): keeps the engine and game data by content, so a release only re-downloads what changed. Waits a
 // moment for it to take charge, so even the first visit is stored. On this computer (localhost) it stays off unless ?sw.
@@ -1296,7 +1444,7 @@ const boot=()=>{
  if(booting)return booting;
  mark('準備 3D');bootAt=performance.now();
  const touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0;
- const user=(touch?['--touch-ui']:[]).concat(forceReal?['--real']:[]).concat(lite?['--lite='+lite]:[]);
+ const user=(touch?['--touch-ui']:[]).concat(shareBuild?['--block']:forceReal?['--real']:[]).concat(lite?['--lite='+lite]:[]);
  booting=warmShaders().then(()=>engine.start({args:['--main-pack',pack].concat(user.length?['--'].concat(user):[]),onExit:()=>location.reload()})).then(()=>{started=true;mark('啟動後')});
  return booting;
 };
