@@ -12,15 +12,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="心晴校園">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=0.36.18">
-<meta name="whats-new" content="0.36.18｜跟著新手教學逛校園，認識魚兒、查天氣，還能看本次探索成果！">
+<link rel="manifest" href="manifest.webmanifest?v=0.36.19">
+<meta name="whats-new" content="0.36.19｜跟著導覽探索校園，收藏性格卡，在學習成果中心查看交件進度！">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.18" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.18" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.18" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.18" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.19" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.19" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.19" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.19" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -224,6 +224,98 @@ body.xmas #snowfall{display:block}
 @media(max-height:285px){#trailTip{display:none}}
 @media(prefers-reduced-motion:reduce){.campus-path .leg{animation:none}.campus-path .stop,.campus-path .walk,#countdown .campus-path:before{transition:none}}
 @media(prefers-reduced-motion:no-preference){#canvas.arrive{animation:campus-arrival .36s ease-out}@keyframes campus-arrival{from{opacity:.57}to{opacity:1}}}
+/* 出發前先看校園，用既有的兩張遊戲全景隨台灣時間換景 */
+html[data-sky=day] #landing{background:linear-gradient(180deg,#0e4955 0%,#0c5164d9 55%,#0b263c8c),linear-gradient(110deg,#113849c7 3%,#0a4552a9 56%,#006e7c22),url(landing-bg.webp) center bottom/cover no-repeat,#19434e}
+html[data-sky=dusk] #landing{background:linear-gradient(115deg,#102540f2 2%,#472547bf 60%,#ea703133),url(landing-bg.webp) center bottom/cover no-repeat,#492b4d}
+@media(min-width:901px){h1{font-size:clamp(36px,4.35vw,91px)}}
+.hero{gap:clamp(20px,3vw,54px);grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}
+.shot .frame{transform:rotate(-1deg);border-radius:16px}
+.shot .frame .night{animation:none;opacity:0}
+.shot[data-sky=dark] .night{opacity:1}
+.shot[data-sky=dusk] .night{opacity:.42}
+.shot[data-sky=dusk] .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffbe56a6,#d25a3022 65%);pointer-events:none}
+.shot[data-sky=dark] .when span{color:#ffe895;background:#142746}
+.shot .when{z-index:1}
+.pixelcloud{position:absolute;left:5%;top:11%;width:11%;height:3%;background:#fff;opacity:.82;animation:drift 32s linear infinite alternate}
+.pixelcloud:after,.pixelcloud:before{content:"";position:absolute;background:inherit;bottom:100%;left:20%;width:58%;height:110%}
+.pixelcloud:before{left:35%;width:30%;height:190%}
+.pixelcloud.low{top:23%;left:8%;opacity:.56;width:8%;animation-delay:-10s;animation-duration:24s}
+[data-sky=dark] .pixelcloud{opacity:.27}
+@keyframes drift{to{transform:translateX(410%)}}
+.hello{position:absolute;left:-1%;bottom:57%;display:flex;align-items:center;gap:5px;background:#fff6d6;color:#133a32;font-weight:800;padding:6px 10px;border:2px solid #18382f;box-shadow:0 3px #18382f;border-radius:10px;transform:rotate(-5deg);font-size:clamp(13px,1vw,17px)}
+.hello:after{content:"";position:absolute;bottom:-7px;left:25%;width:9px;height:9px;transform:rotate(45deg);background:inherit;border-right:2px solid;border-bottom:2px solid}
+.hello svg{width:23px;height:23px;transform-origin:50% 100%;animation:wavehi 3.6s ease-in-out infinite}
+@keyframes wavehi{0%,35%,100%{transform:rotate(0)}8%,24%{transform:rotate(20deg)}16%,32%{transform:rotate(-18deg)}}
+.tour-links{display:flex;gap:24px}
+.tour-links a,.cards summary{font-size:var(--fs-md);color:#fff1be;font-weight:700;padding:10px 0;min-height:44px;text-underline-offset:5px}
+.tour-links a:focus-visible,.cards summary:focus-visible{outline:3px solid #ef9958}
+.cards details{grid-column:1/-1;margin-top:12px;border-top:2px dashed #bda977}
+.cards summary{color:#126351;cursor:pointer}
+.cards details p{color:#1d453e}
+#backStart{display:block;margin:20px auto;background:var(--amber);box-shadow:0 5px #bd7924}
+#start{border:2px solid #ffe196;background:linear-gradient(#ffe290,#ffc447);box-shadow:inset 0 3px #fff5ca,0 7px #c88317,0 13px #08122a99}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .shot{max-width:640px;width:96%;margin:auto}
+ .lead{max-width:none}
+}
+@media(max-width:510px){
+ .brand img{width:32px;height:32px}
+ .brand{font-size:0;gap:6px}
+ .xmas-toggle{padding:6px;font-size:12px}
+ .actions{margin:15px 0 9px}
+ #start{flex:1 1 175px;padding:12px 5px;font-size:18px}
+ .st-words small{font-size:12px}
+ button#fullscreen{flex:0 0 auto;padding:8px;font-size:14px}
+ .loadbox{padding:8px 12px}
+ .lead{line-height:1.6}
+}
+@media(max-width:900px) and (min-width:540px) and (max-height:480px){
+ .hero{grid-template-columns:1.22fr 1fr}
+ h1{font-size:4.8vw}
+ .lead{display:none}
+ .actions{margin:12px 0 6px;gap:10px}
+ #start{padding:8px;flex:1;min-width:0;font-size:17px}
+ #fullscreen{font-size:14px;padding:8px}
+ .st-words small,.shot .sticker{display:none!important}
+ #start .st-dial.playing{width:36px;height:36px}
+ .hello{font-size:12px;padding:4px 6px}
+ .hello svg{width:17px;height:17px}
+ .when{top:6px;right:6px}
+ .when span{font-size:11px;padding:4px 8px}
+ .loadbox{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.pixelcloud,.hello svg{animation:none}}
+/* 交件封面、確認與回執 */
+#selform{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);z-index:72;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#selBox{width:min(100%,520px);border:3px solid #164a3f;overscroll-behavior:contain;outline:none}
+#selBox label{min-width:0}
+#selPaper,#selReview{display:grid;gap:5px;background:#e1f0e2;border-left:5px solid #277e70;padding:12px 15px;margin:0 0 12px;line-height:1.5;border-radius:4px 12px 12px 4px;overflow-wrap:anywhere}
+#selPaper span,#selReview small{font-size:var(--fs-sm)}
+#selReview{background:#ffdf91;border-color:#c68020}
+#selWho{font-size:var(--fs-lg)}
+#selMsg.handed{background:#196457;color:white;padding:10px;font-size:var(--fs-md);text-align:center;border-radius:10px;animation:arrive .28s ease-out}
+@keyframes arrive{from{transform:translateY(5px) scale(.94);opacity:.2}}
+@media(max-width:520px),(max-height:490px){#selBox{padding:12px}#selBox h2{font-size:20px}.sel-actions button{font-size:16px;padding:9px 4px}#selPaper,#selReview{padding:8px 10px}}
+@media(max-height:430px){.sel-note{margin-bottom:6px}#selBox h2{margin-bottom:4px}.sel-row{gap:6px}#selMsg{margin:0 0 4px}#selMsg:empty{display:none}}
+#sysTip{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:64;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;width:min(520px,94vw);background:#113d39;color:#fff;border:2px solid #ffda80;border-radius:16px;box-shadow:0 4px #12293b;padding:12px 16px;font-size:var(--fs-sm);line-height:1.5}
+#sysTip b{color:#ffdf81;font-size:var(--fs-md)}
+#sysTip button{grid-column:2;grid-row:1/3;min-height:44px;padding:8px;border-radius:9px}
+#sysTip span{grid-column:1}
+.upd{max-height:calc(100% - 32px);overflow:auto}
+.upd .upd-go{background:#176554}
+.upd button{min-height:44px}
+.lost-box{max-height:100%;overflow:auto}
+.read-large{--fs-sm:17px;--fs-md:20px;--fs-lg:24px}
+.read-large :is(#selBox,.bug-scroll,.upd,#sysTip){font-size:18px}
+.read-contrast{--cream:#fff;--ink:#001d12;--muted:#fff}
+.read-contrast :is(.sel-note,.lost-why,.bug-note,.cards p,.upd small){color:#001d12}
+.read-contrast :is(button,input,textarea,summary,a):focus-visible{outline:4px solid #1e78f5;outline-offset:2px}
+html[data-sky] .read-contrast #landing{background:#0b1630}
+.read-bigButtons button,.read-bigButtons #selClear,.read-bigButtons .upd button{min-height:54px}
+.read-reduced *,.read-reduced *:after,.read-reduced *:before{animation:none!important;transition:none!important}
+.read-reduced #snowfall{display:none}
+@media(prefers-reduced-motion:reduce){#selMsg.handed{animation:none}}
 </style>
 </head>
 <body>
@@ -264,28 +356,30 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <svg class="walk" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="leg" fill="#fff" d="M2 13h3v4H2zm5 0h3v4H7z"/><path fill="#24aa82" d="M2 11h8v4H2z"/><path fill="#ffcf48" d="M2 7h8v5H2z"/><path fill="#ffdaad" d="M2 2h9v5H2zM0 9h2v3H0zm10-1h2v3h-2z"/><path fill="#302d35" d="M2 0h7v1h2v2H4v3H1V1h1zm6 4h1v1H8z"/><path fill="#f27c50" d="M0 7h3v4H0z"/></svg>
 </div></template>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.18" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.19" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
 <h1>石門・<span>心晴</span>校園</h1>
-<p class="lead">走進方塊版石門校園，跟著「心晴任務」幫同學解決小麻煩、認識自己的性格，體驗「地震防災」演練、「雨天青蛙」生命教育與大河馬書房「尋找小河馬」彩蛋，還能自己蓋方塊、從校門一路走樓梯導航到每間教室。</p>
-<ul class="tags"><li><i style="--c:var(--coral)"></i>SEL 社會情緒學習</li><li><i style="--c:var(--sky)"></i>MBTI 性格卡</li><li><i style="--c:#e0703a"></i>地震防災演練</li><li><i style="--c:#4fa36b"></i>雨天青蛙＆找小河馬</li><li><i style="--c:var(--amber)"></i>即時日夜＆聖誕點燈</li></ul>
+<p class="lead">從石門校門出發，認識新朋友、幫同學解決小麻煩，找出你的心晴性格卡！</p>
 <div id="notice" class="notice hidden" role="status" aria-live="polite"><b>📢 學校公告</b><p id="notice-text"></p></div>
 <div id="inapp" class="inapp hidden" role="note"><b>建議改用瀏覽器開啟</b><span>你正在 App 內建瀏覽器裡開啟。3D 校園用 Safari 或 Chrome 會更順，挑戰紀錄也比較不會遺失。請點右上角「⋯」選「用瀏覽器開啟」。</span><div class="inapp-actions"><button id="chrome" class="hidden">用 Chrome 開啟</button><button class="secondary" id="copy">複製連結</button></div></div>
 <div class="actions"><button id="start"><span class="st-dial" id="prepDial" aria-hidden="true"><video id="prepVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></span><span class="st-words"><b id="startText">開始校園冒險</b><small id="startNote">第一次要先下載，建議用 Wi-Fi</small></span></button><button class="secondary" id="fullscreen">全螢幕</button></div>
+<nav class="tour-links" aria-label="探索遊戲介紹"><a href="#features-title">五大玩法 ↓</a><a href="#instructions">操作說明 ↓</a></nav>
 <div class="loadbox"><progress id="progress" class="hidden"></progress><p id="status" role="status">第一次進入需要下載遊戲，建議使用 Wi-Fi。</p><p id="ver-line" class="ver-line" aria-live="polite"></p></div>
 <p id="xmas-banner" class="xmas-banner"><b>🎄 聖誕限定</b>找雪人、點亮聖誕樹、交換禮物集徽章</p>
 </div>
 <figure class="shot" aria-label="遊戲畫面：方塊版石門校園的白天與夜晚">
-<div class="frame"><img data-plain="landing-day.webp" data-xmas="landing-day-xmas.webp" alt="方塊版石門校園的白天俯瞰" width="1280" height="731" fetchpriority="high"><img class="night" data-plain="landing-night.webp" data-xmas="landing-night-xmas.webp" alt="" width="1280" height="731"><div class="when" aria-hidden="true"><span>☀️ 白天的校園</span><span class="n">🌙 夜晚・教室亮燈</span></div></div>
+<div class="frame"><img data-plain="landing-day.webp" data-xmas="landing-day-xmas.webp" alt="方塊版石門校園的白天俯瞰" width="1280" height="731" fetchpriority="high"><img class="night" data-plain="landing-night.webp" data-xmas="landing-night-xmas.webp" alt="" width="1280" height="731"><span class="pixelcloud" aria-hidden="true"></span><span class="pixelcloud low" aria-hidden="true"></span>
+<div class="when"><span id="skyCaption">白天的校園</span></div></div>
 <img class="people" data-plain="landing-people.webp" data-xmas="landing-people-xmas.webp" alt="" width="600" height="600">
+<div class="hello" aria-hidden="true"><svg viewBox="0 0 18 18" shape-rendering="crispEdges"><g fill="#ffbd72"><path d="M4 1h2v5h1V0h2v6h1V1h2v6h1V3h2v10H4L0 8V6h2l2 2zM6 13h7v2H6z"/></g><path fill="#4bbe93" d="M5 15h9v3H5z"/></svg>歡迎來石門</div>
 <div class="sticker" id="hero-sticker">跟著台灣時間<br>白天・傍晚・夜晚</div>
 </figure>
 </section>
 <section class="features" aria-labelledby="features-title">
 <h2 class="section-title" id="features-title">在校園裡可以做什麼？</h2>
-<p class="section-sub">一邊認識真實的石門校園，一邊練習好好相處、地震防災、愛惜生命與尋寶冒險</p>
+<p class="section-sub">先挑一個想玩的主題，點「怎麼開始」就能找到入口</p>
 <ul class="cards">
 <li><img src="landing-sel.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#e2604c">SEL</span><h3>心晴任務</h3><p>六個章節幫同學解決校園小麻煩，練習友善、合作、同理、做決定，集滿徽章成為「心晴之星」</p></li>
 <li><img src="landing-card.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#3a8cc4">MBTI</span><h3>性格卡</h3><p>任務中回答 12 個小問題，抽出 16 種性格卡的其中一張，還有依你的回答給的亮點徽章，看見自己的優點和相處小建議</p></li>
@@ -294,46 +388,100 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <li><img src="landing-build.webp" alt="" width="112" height="112" loading="lazy"><span class="tag" style="--c:#c98a12">彩蛋</span><h3>蓋方塊・找小河馬</h3><p>自由蓋方塊、體驗雨天青蛙生命教育、幫大河馬書房找回 15 隻小河馬；聖誕季還能賞雪、找雪人聊天、點亮聖誕樹並參加交換禮物！</p></li>
 </ul>
 </section>
-<section class="howto" aria-label="操作方式">
+<section id="instructions" class="howto" aria-label="操作方式">
 <section><h2>💻 電腦遊玩</h2><ul>
 <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動，滑鼠環視</li>
 <li><kbd>空白鍵</kbd> 跳躍　<kbd>Z</kbd> 蹲下　<kbd>Q</kbd> 操作遊具</li>
 <li><kbd>V</kbd> 第一人稱　<kbd>X</kbd> 蓋方塊</li>
 <li><kbd>J</kbd> 心晴任務　<kbd>N</kbd> 校園導航　<kbd>Esc</kbd> 暫停</li>
-<li><kbd>Esc</kbd> 選單「地震防災」練習地震避難，到操場拿過關證書</li>
+<li><kbd>Esc</kbd> → 主選單 →「地震防災」練習地震避難，到操場拿過關證書</li>
 </ul></section>
 <section><h2>📱 手機・平板遊玩</h2><ul>
-<li>左半邊<em>拖曳</em>移動，右側<em>滑動</em>環視</li>
+<li><em>拖曳</em>搖桿移動，另一側<em>滑動</em>環視，操作教室可切換左右手</li>
 <li>上方「視角」切換第一人稱，右下「蹲下」蹲低走路</li>
 <li>「建造」後<em>點一下</em>預覽放置、<em>長按</em>預覽拆除，再按工具列確認</li>
 <li>走到角色身邊就會自動對話</li>
-<li>「暫停」選單的「地震防災」練習地震避難</li>
+<li>「暫停」→ 主選單 →「地震防災」練習地震避難</li>
 </ul></section>
 </section>
+<button type="button" id="backStart">回到出發點 ↑</button>
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.18" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.19" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.18</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.19</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p id="trailTip"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
+<script>
+(()=>{
+ const hero=document.querySelector('.shot'),caption=document.getElementById('skyCaption');
+ const setSky=()=>{
+  const hour=(new Date().getUTCHours()+8)%24;
+  const sky=hour<6||hour>=19?'dark':hour>=17?'dusk':'day';
+  hero.dataset.sky=sky;document.documentElement.dataset.sky=sky;
+  caption.textContent={day:'白天的校園',dusk:'傍晚的校園',dark:'夜晚・教室亮燈'}[sky];
+ };
+ setSky();
+ const clock=setInterval(()=>{if(hero.closest('.hidden'))clearInterval(clock);else setSky()},60000);
+ const ways=['從主選單點「心晴任務」，或到校門口找心晴老師','完成心晴任務的 12 題選擇，就能看見自己的性格卡','從主選單點「地震防災」，選擇演練地點','從主選單點「校園導航」，選一個想去的地方','選方塊世界後按 X 或「建造」，從主選單還能選「找小河馬」'];
+ document.querySelectorAll('.cards li').forEach((li,i)=>{
+  const details=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');
+  summary.textContent='怎麼開始';p.textContent=ways[i];details.append(summary,p);li.append(details);
+ });
+ document.getElementById('backStart').onclick=()=>{
+  document.getElementById('landing').scrollTop=0;
+  document.getElementById('start').focus({preventScroll:true});
+ };
+})();
+</script>
+<aside id="sysTip" class="hidden" role="status"><b id="sysTitle"></b><span id="sysDetail"></span><button type="button" id="sysDismiss" aria-label="收起提醒">知道了</button></aside>
+<script>
+(()=>{
+ const box=document.getElementById('sysTip'),heading=document.getElementById('sysTitle'),detail=document.getElementById('sysDetail');
+ let timer=0,warned=false;
+ const tip=(title,note)=>{
+  clearTimeout(timer);heading.textContent=title;detail.textContent=note;box.classList.remove('hidden');
+  timer=setTimeout(()=>box.classList.add('hidden'),12000);
+ };
+ document.getElementById('sysDismiss').onclick=()=>box.classList.add('hidden');
+ window.campusStorageWarning=()=>{
+  if(warned)return;warned=true;
+  tip('進度可能只留在這一頁','先別關掉遊戲或更新，請老師協助確認裝置空間和瀏覽器儲存設定');
+ };
+ const gone=()=>tip('網路中斷了','請保留這個分頁，連線後再試下載或交作業');
+ window.addEventListener('offline',gone);
+ window.addEventListener('online',()=>tip('裝置已連上網路','剛才沒送出的作業，請確認後再按一次送出'));
+ if(!navigator.onLine)gone();
+ window.campusReadPrefs=(large,contrast,reduced,bigButtons)=>{
+  const flags={large,contrast,reduced,bigButtons};
+  for(const key in flags)document.body.classList.toggle('read-'+key,!!flags[key]);
+  try{localStorage.setItem('campus-page-reading',JSON.stringify(Object.values(flags)))}catch(e){}
+ };
+ try{
+  const saved=JSON.parse(localStorage.getItem('campus-page-reading'));
+  if(Array.isArray(saved)&&saved.length===4)window.campusReadPrefs(...saved);
+ }catch(e){}
+})();
+</script>
 <div id="help" class="hidden"><button id="restart">重新載入</button></div>
 <div id="lost" class="hidden" role="alert"><div class="lost-box"><p id="lostText"></p><p id="lostWhy" class="lost-why"></p><button id="lostReload" class="hidden">重新載入</button></div></div>
-<div id="selform" class="hidden" role="dialog" aria-modal="true" aria-labelledby="selTitle"><form id="selBox" novalidate autocomplete="off">
+<div id="selform" class="hidden" role="dialog" aria-modal="true" aria-labelledby="selTitle"><form id="selBox" tabindex="-1" novalidate autocomplete="off">
 <h2 id="selTitle">把性格卡交給老師</h2>
 <p class="sel-note">老師要登記平時成績，請填你的班級、座號和姓名。只有老師看得到；不想填可以按「略過」。</p>
-<div class="sel-row"><label>班級<input id="selClass" inputmode="numeric" maxlength="10" placeholder="例如 501" enterkeyhint="next"></label><label>座號<input id="selSeat" inputmode="numeric" maxlength="2" placeholder="例如 12" enterkeyhint="next"></label></div>
-<label>姓名<input id="selName" maxlength="12" placeholder="你的名字" enterkeyhint="send"></label>
-<button type="button" id="selClear" class="hidden">不是我，清空重填</button>
+<div id="selPaper"><b id="selWork"></b><span id="selDetail"></span></div>
+<div id="selFields"><div class="sel-row"><label>班級<input id="selClass" inputmode="numeric" maxlength="10" placeholder="例如 501" enterkeyhint="next"></label><label>座號<input id="selSeat" inputmode="numeric" maxlength="2" placeholder="例如 12" enterkeyhint="next"></label></div>
+<label>姓名<input id="selName" maxlength="12" placeholder="你的名字" enterkeyhint="next"></label>
+<button type="button" id="selClear" class="hidden">不是我，清空重填</button></div>
+<div id="selReview" class="hidden"><b>是我的資料嗎？</b><strong id="selWho"></strong><small>確認班級、座號與姓名，送出後會交給老師</small></div>
 <p id="selMsg" role="status"></p>
-<div class="sel-actions"><button type="submit" id="selSend">送出給老師</button><button type="button" class="secondary" id="selSkip">略過</button></div>
+<div class="sel-actions"><button type="submit" id="selSend">檢查資料</button><button type="button" class="secondary" id="selSkip">略過</button></div>
 </form></div>
 <div id="bugform" class="hidden" role="dialog" aria-modal="true" aria-labelledby="bugTitle"><form id="bugBox" novalidate autocomplete="off" tabindex="-1">
 <div class="bug-scroll" id="bugScroll">
@@ -462,32 +610,73 @@ const readMem=()=>{try{const d=JSON.parse(sessionStorage.getItem(MEM_KEY)||'null
 const saveMem=(k,s,n)=>{try{sessionStorage.setItem(MEM_KEY,JSON.stringify({k,s:String(s),n}))}catch(error){}};
 const clearMem=()=>{try{sessionStorage.removeItem(MEM_KEY)}catch(error){}};
 window.campusSelFormClear=clearMem;
-clearBtn.onclick=()=>{clearMem();klass.value='';seat.value='';name.value='';clearBtn.classList.add('hidden');say('');klass.focus()};
-let card=null,answer=null,id='',busy=false;
-const say=(text,ok)=>{msg.textContent=text;msg.classList.toggle('ok',!!ok)};
-const close=who=>{
- layer.classList.add('hidden');const done=answer;answer=null;card=null;busy=false;send.disabled=false;
- const canvas=document.getElementById('canvas');if(canvas)canvas.focus();
- if(done)done(who);
+const get=id=>document.getElementById(id);
+const fields=get('selFields'),review=get('selReview'),who=get('selWho'),skip=get('selSkip');
+let card=null,answer=null,id='',busy=false,confirming=false;
+const setBusy=value=>{
+ busy=value;send.disabled=skip.disabled=clearBtn.disabled=value;
+ if(value)form.focus({preventScroll:true});
 };
-// Keys typed here are the form's: the campus underneath must not walk or open menus.
-for(const kind of ['keydown','keyup','keypress'])form.addEventListener(kind,event=>{event.stopPropagation();if(kind==='keydown'&&event.key==='Escape'&&!busy)close('')});
-document.getElementById('selSkip').onclick=()=>{if(!busy)close('')};
+const say=(text,ok)=>{msg.textContent=text;msg.classList.toggle('ok',!!ok)};
+const edit=()=>{
+ confirming=false;form.querySelector('.sel-note').classList.remove('hidden');fields.classList.remove('hidden');review.classList.add('hidden');
+ send.textContent='檢查資料';skip.textContent='略過';who.textContent='';
+ say('');form.scrollTop=0;
+};
+const close=result=>{
+ layer.classList.add('hidden');const done=answer;answer=null;card=null;
+ setBusy(false);form.reset();edit();
+ const canvas=get('canvas');if(canvas)canvas.focus();
+ if(done)done(result);
+};
+clearBtn.onclick=()=>{clearMem();form.reset();clearBtn.classList.add('hidden');say('');klass.focus()};
+skip.onclick=()=>{if(!busy){if(confirming){edit();klass.focus()}else close('')}};
+const fitForm=()=>{
+ const view=window.visualViewport;if(!view||!answer)return;
+ layer.style.height=view.height+'px';layer.style.top=view.offsetTop+'px';
+};
+window.visualViewport?.addEventListener('resize',fitForm);
+window.visualViewport?.addEventListener('scroll',fitForm);
+for(const kind of ['keydown','keyup','keypress'])form.addEventListener(kind,event=>{
+ event.stopPropagation();if(kind!=='keydown'||event.isComposing)return;
+ if(event.key==='Escape'){event.preventDefault();skip.click()}
+ if(event.key==='Enter'){
+  if(event.repeat){event.preventDefault();return}
+  if(event.target===klass||event.target===seat){event.preventDefault();(event.target===klass?seat:name).focus()}
+ }
+ if(event.key==='Tab'){
+  const order=[klass,seat,name,clearBtn,send,skip].filter(n=>n.offsetWidth&&!n.disabled);
+  if(!order.length){event.preventDefault();return}
+  if(event.shiftKey&&event.target===order[0]){event.preventDefault();order[order.length-1].focus()}
+  else if(!event.shiftKey&&event.target===skip){event.preventDefault();order[0].focus()}
+ }
+});
 form.onsubmit=event=>{
  event.preventDefault();
  if(busy)return;
- // A Chinese keyboard may type full-width digits (１２).
  const half=text=>text.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
  const k=half(klass.value),s=Number(half(seat.value)),n=name.value.trim();
  if(!k){say('請填班級，例如 501');klass.focus();return}
  if(!Number.isInteger(s)||s<1||s>99){say('座號請填 1 到 99 的數字');seat.focus();return}
  if(!n){say('請填姓名');name.focus();return}
- setBusy(true);say('送出中…',true);
- fetch(url,{method:'POST',body:JSON.stringify(Object.assign({action:'sel_result',klass:k,seat:s,name:n,id,version,test},card))})
+ if(!confirming){
+  confirming=true;form.querySelector('.sel-note').classList.add('hidden');fields.classList.add('hidden');review.classList.remove('hidden');
+  who.textContent=k+' 班　'+s+' 號　'+n;
+  send.textContent='送出給老師';skip.textContent='回去修改';
+  say('');form.scrollTop=0;skip.focus();return;
+ }
+ if(!navigator.onLine){say('還沒連上網路，請保留這個畫面，連線後再送出');return}
+ setBusy(true);say('正在交作業，請稍候…',true);msg.scrollIntoView({block:'nearest'});
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ fetch(url,{method:'POST',signal:controller.signal,body:JSON.stringify(Object.assign({action:'sel_result',klass:k,seat:s,name:n,id,version,test},card))})
   .then(r=>r.json()).then(res=>{
-   if(res&&res.ok){saveMem(k,s,n);close(k+' 班 '+s+' 號');return} // the name stays off the card: the game's font may lack its characters
-   setBusy(false);say((res&&res.message)||'沒有送成功，請再按一次「送出給老師」');
-  }).catch(()=>{setBusy(false);say('網路好像不穩，請再按一次「送出給老師」')});
+   clearTimeout(timer);
+   if(res&&res.ok){
+    saveMem(k,s,n);say('✓ 已交給老師，做得好！',true);msg.classList.add('handed');
+    setTimeout(()=>{msg.classList.remove('handed');close(k+' 班 '+s+' 號')},1150);return;
+   }
+   setBusy(false);say((res&&res.message)||'未完成交件，請按「送出給老師」再試一次');
+  }).catch(()=>{clearTimeout(timer);setBusy(false);say('還沒收到確認，請保留這個畫面，連線後再按「送出給老師」')});
 };
 return (json,callback)=>{
  // Already open (the student pressed 交給老師 before the campus opened it by itself): what has been typed stays.
@@ -498,14 +687,18 @@ return (json,callback)=>{
  const kind=card&&card.action==='quake_result'?'quake':card&&card.action==='frog_result'?'frog':'sel';
  document.getElementById('selTitle').textContent={quake:'把過關證書交給老師',frog:'把青蛙觀察筆記交給老師',sel:'把性格卡交給老師'}[kind];
  form.querySelector('.sel-note').textContent='老師要登記'+{quake:'地震防災演練',frog:'雨天青蛙觀察',sel:'平時成績'}[kind]+'，請填你的班級、座號和姓名。只有老師看得到；不想填可以按「略過」。';
- answer=callback;busy=false;send.disabled=false;
+ get('selWork').textContent={quake:'地震防災演練',frog:'青蛙觀察筆記',sel:'心晴性格卡'}[kind];
+ get('selDetail').textContent=({
+  quake:[card.drill,card.badge],frog:[card.frogs+' 隻青蛙',card.badges],sel:[card.code,card.typeName]
+ })[kind].concat(card.done).filter(Boolean).join(' ｜ ');
+ answer=callback;setBusy(false);edit();fitForm();
  // One code per hand-in: a retry after a lost answer is written once (backend/gas/SelResult.gs).
  id=Math.random().toString(36).slice(2,10).padEnd(8,'0')+Math.random().toString(36).slice(2,6);
  const mem=readMem();
  if(mem){klass.value=mem.k;seat.value=mem.s;name.value=mem.n;clearBtn.classList.remove('hidden');say('已帶入剛才填過的班級座號，換同學請按「不是我，清空重填」',true)}
  else{klass.value='';seat.value='';name.value='';clearBtn.classList.add('hidden');say('')}
  layer.classList.remove('hidden');
- setTimeout(()=>(mem?send:klass).focus(),50);
+ setTimeout(()=>{if(answer&&!form.contains(document.activeElement))(mem?send:klass).focus()},50);
 };
 })();
 </script>
@@ -892,7 +1085,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12679280,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12771956,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
@@ -1035,7 +1228,7 @@ const lost=error=>{
  broken=true;clearInterval(stall);console.error(error);
  countdown.classList.add('hidden');start.disabled=false;
  button('failed','重新載入','剛才沒有成功，按這裡再試一次');
- say('校園載入失敗，請按「重新載入」再試一次。'+String(error&&error.message||error));
+ say(navigator.onLine?'校園載入失敗，請確認網路後按「重新載入」再試一次':'目前沒有網路，請先連上 Wi-Fi，再按「重新載入」');
  document.getElementById('help').classList.remove('hidden');
 };
 // Same steps as Engine.startGame, split so the download can begin while visitors read this page.
@@ -1078,7 +1271,11 @@ if(missing.length){console.warn('Missing features:',missing);start.disabled=true
 // Other in-app browsers have no escape flag: offer copy, and Chrome on Android. LINE is redirected in <head>.
 const ua=navigator.userAgent||'';
 const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|KAKAOTALK|\bLine\//i.test(ua);
-if(inApp){
+if(inApp||missing.length){
+ if(!inApp){
+  document.querySelector('#inapp b').textContent='複製遊戲網址';
+  document.querySelector('#inapp span').textContent='這個瀏覽器不支援 3D 校園，請複製後貼到新版 Chrome、Edge 或 Safari';
+ }
  document.getElementById('inapp').classList.remove('hidden');
  const page=location.origin+location.pathname;
  if(/Android/i.test(ua)){const chrome=document.getElementById('chrome');chrome.classList.remove('hidden');chrome.onclick=()=>{location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end'}}
@@ -1232,10 +1429,13 @@ const offer=online=>{
  if(offered===online)return;
  offered=online;
  $('upd-title').textContent='有新版本 '+online+' 可以更新了！';
- $('upd-note').textContent='按「立即更新」會重新載入遊戲，任務、徽章和觀察紀錄都會保留。';
+ $('upd-note').textContent='更新會回到首頁，已存檔的進度會保留，也可以等下課再更新';
  $('upd-done').classList.add('hidden'); // one card at a time
  $('upd-bar').classList.remove('hidden');
- $('upd-go').onclick=()=>{put('campus-update-ack',online,true);const url=new URL(location.href);url.searchParams.set('v',online);url.searchParams.delete('upddemo');location.replace(url.href)};
+ $('upd-go').onclick=()=>{
+  if(!navigator.onLine){$('upd-note').textContent='等連上網路再更新，遊戲會保留在目前畫面';return}
+  if(document.getElementById('landing').classList.contains('hidden')&&!window.confirm('更新會回到首頁，這一趟的行走位置和未送出的表單不會保留，現在更新嗎？'))return;
+  put('campus-update-ack',online,true);const url=new URL(location.href);url.searchParams.set('v',online);url.searchParams.delete('upddemo');location.replace(url.href)};
  $('upd-later').onclick=()=>{put('campus-update-later',online,true);$('upd-bar').classList.add('hidden')};
 };
 const ask=async()=>{
