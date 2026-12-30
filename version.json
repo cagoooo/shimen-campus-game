@@ -1,9 +1,9 @@
 ﻿{
-    "version":  "0.36.24",
-    "download_bytes":  23937478,
-    "preload_bytes":  21263075,
-    "blocks_bytes":  10224146,
-    "blocks_lite_bytes":  4390252,
+    "version":  "0.36.25",
+    "download_bytes":  23969466,
+    "preload_bytes":  21295063,
+    "blocks_bytes":  10224148,
+    "blocks_lite_bytes":  4390253,
     "files":  {
                   "og-campus-v0310.png":  {
                                               "bytes":  349905,
@@ -115,7 +115,7 @@
                             },
                   "shaders.json":  {
                                        "bytes":  1543241,
-                                       "sha256":  "fd7f4ba3cd83f7c387c3bc73c65e0e6abd79f09d74eb4a73c668984a19eefe8a"
+                                       "sha256":  "edc0dcd5bf8676bd795825bb188278cf16d5c26b1a559078ca297f233ed1b663"
                                    },
                   "photos/sky_center.webp":  {
                                                  "bytes":  165794,
@@ -171,8 +171,8 @@
                                              "sha256":  "b6f5877f28876e977b554f8ececa33579e69aa69e17a7d1dff0a120670430cdb"
                                          },
                   "blocks_lite.pck":  {
-                                          "sha256":  "4823b1a39213a2858a8d0dc63568794bfeb30de093053969be470c4e8124dc4e",
-                                          "gzip":  4390252,
+                                          "sha256":  "6c358dc3c1edf90bf227be5c27bfbdaf5e7082d868654ca9e8a460ae16295275",
+                                          "gzip":  4390253,
                                           "bytes":  4874140
                                       },
                   "landing-nav.webp":  {
@@ -184,9 +184,9 @@
                                                   "sha256":  "bbb941338b1830d35dff037801a8ba6c1f343a22a60d60feb56b454272a05df2"
                                               },
                   "index.pck":  {
-                                    "sha256":  "c7983e69960041eb61d5b0736e06792c7f06909cd245212e8fa9b19db6da6908",
-                                    "gzip":  11080044,
-                                    "bytes":  13042176
+                                    "sha256":  "1a52d92f58214afc47c1a8dd106e9ee0cadb3ee0d392f7bc35392e1d3738fdfd",
+                                    "gzip":  11112032,
+                                    "bytes":  13074964
                                 },
                   "landing-night.webp":  {
                                              "bytes":  67666,
@@ -225,8 +225,8 @@
                                                     "sha256":  "a1f9f05a21ef097950ee2c223a83ec16cc8277c18959fd88f1f1b4d7c4ea1f48"
                                                 },
                   "index.html":  {
-                                     "bytes":  139093,
-                                     "sha256":  "5696c0528fd8f6bce634cc02805fde58860e6867480cfb1c1da2a1c976e22516"
+                                     "bytes":  140589,
+                                     "sha256":  "d2000a8dd61b5e53093bd82b00e8a09af96e01ab34e322a5e2b68b34af9f4002"
                                  },
                   "index.wasm":  {
                                      "sha256":  "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -250,8 +250,8 @@
                                                    "sha256":  "68d381cab3ef34f581b23320cbd976905af9f9ca630f13399b0d656b3b02b6dc"
                                                },
                   "blocks.pck":  {
-                                     "sha256":  "5509f5344456a90179508054d56d79add11b516811c566fea689d6984d518b21",
-                                     "gzip":  10224146,
+                                     "sha256":  "a87d4e742698cbdd0fd43b2483038cb2d8958778754f12908355d64205aadf01",
+                                     "gzip":  10224148,
                                      "bytes":  11953108
                                  },
                   "photos/roundabout.webp":  {
