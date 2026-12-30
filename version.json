@@ -1,5 +1,5 @@
 ﻿{
-    "version":  "0.36.22",
+    "version":  "0.36.23",
     "download_bytes":  23873055,
     "preload_bytes":  21198652,
     "blocks_bytes":  10224146,
@@ -110,12 +110,12 @@
                                                  "sha256":  "a98005e36fcd24696fb414230e5d4f15b58c6f5194fa3c7bebaad20c98b9af4d"
                                              },
                   "sw.js":  {
-                                "bytes":  4719,
-                                "sha256":  "e62598253cb40f19b1642ec5952be171bfbb4890c828d4ff558ba6274b04f152"
+                                "bytes":  10115,
+                                "sha256":  "b7203607c425641edb117d06fe131e67093432b1582928df58d1f46c404133e9"
                             },
                   "shaders.json":  {
                                        "bytes":  1543241,
-                                       "sha256":  "eb400e0b5fc3786186eae8ccd10326fa2ad5b2e36e069c75270faa13f0ee05a2"
+                                       "sha256":  "39367d9476dde16fa3e45f40f60183d573ec8eefe921ed39074d6d4b96dd79f0"
                                    },
                   "photos/sky_center.webp":  {
                                                  "bytes":  165794,
@@ -134,8 +134,8 @@
                                           "sha256":  "7a1d635274badd072f7068b16970db3142fe7a10c001cd24be99f7f4deadca20"
                                       },
                   "favicon.svg":  {
-                                      "bytes":  586,
-                                      "sha256":  "60a89b01d700490834481b19fab501c76bc980763005c4e54a6e3d9c75004029"
+                                      "bytes":  594,
+                                      "sha256":  "55a94bf73cd86a09553a71e3dd304b2889271788b6e48ad352ac9c71d5bc2224"
                                   },
                   "landing-bg.webp":  {
                                           "bytes":  26632,
@@ -171,7 +171,7 @@
                                              "sha256":  "b6f5877f28876e977b554f8ececa33579e69aa69e17a7d1dff0a120670430cdb"
                                          },
                   "blocks_lite.pck":  {
-                                          "sha256":  "001335a48e6a05579f647c964f0d3e101bc5bf2c78593b30bf9c59abd376e5e3",
+                                          "sha256":  "bd506dd59238375322e45a5c9c3c6d02a8497e1a25350c598ffabc08e25d1a44",
                                           "gzip":  4390252,
                                           "bytes":  4874140
                                       },
@@ -184,9 +184,9 @@
                                                   "sha256":  "bbb941338b1830d35dff037801a8ba6c1f343a22a60d60feb56b454272a05df2"
                                               },
                   "index.pck":  {
-                                    "sha256":  "8fcbb5d0dae29013478df3e9c706bd18a1e862e27139dd47c6b4fb093251f977",
+                                    "sha256":  "7e88f7ad55eb8bfb9a0012538f3c3a2ca4342bbfc67757b6763c93b407762918",
                                     "gzip":  11015621,
-                                    "bytes":  12977564
+                                    "bytes":  12977596
                                 },
                   "landing-night.webp":  {
                                              "bytes":  67666,
@@ -225,8 +225,8 @@
                                                     "sha256":  "a1f9f05a21ef097950ee2c223a83ec16cc8277c18959fd88f1f1b4d7c4ea1f48"
                                                 },
                   "index.html":  {
-                                     "bytes":  136275,
-                                     "sha256":  "6877860a85e5a9dfc15342e84fd5254def67dcdf86be1b28027b5fba300aa705"
+                                     "bytes":  138768,
+                                     "sha256":  "0b0e291ddb07dde601da6f78616f335b8e7295dcbdb8f41408d8e0b9c47bee85"
                                  },
                   "index.wasm":  {
                                      "sha256":  "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
@@ -250,7 +250,7 @@
                                                    "sha256":  "68d381cab3ef34f581b23320cbd976905af9f9ca630f13399b0d656b3b02b6dc"
                                                },
                   "blocks.pck":  {
-                                     "sha256":  "8d630451946ef5f5ecbbce8ccd12fca9012db2c532053d3f1fd93995f2eac42c",
+                                     "sha256":  "2de27655458e9c25422a90debde64d81cf7818db11745673ea801a56da827f5f",
                                      "gzip":  10224146,
                                      "bytes":  11953108
                                  },
