@@ -12,15 +12,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="心晴校園">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=0.36.29">
-<meta name="whats-new" content="0.36.29｜修好禮堂屋簷穿出的樹枝，謝謝同學回報！">
+<link rel="manifest" href="manifest.webmanifest?v=0.36.30">
+<meta name="whats-new" content="0.36.30｜打開冒險成長領取頭像框，查看探索情報，還能備份進度！">
 <meta name="description" content="走進方塊版石門國小，體驗心晴任務、地震防災演練、雨天青蛙生命教育、大河馬書房尋找小河馬、全校五座樓梯導航與聖誕節限定下雪點燈。支援電腦及手機橫直式操作。">
 <title>石門・心晴校園｜阿凱老師</title>
 <link rel="canonical" href="https://cagoooo.github.io/shimen-campus-game/">
-<link rel="icon" href="favicon.ico?v=0.36.29" sizes="any">
-<link rel="icon" href="favicon.svg?v=0.36.29" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=0.36.29" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.29" sizes="180x180">
+<link rel="icon" href="favicon.ico?v=0.36.30" sizes="any">
+<link rel="icon" href="favicon.svg?v=0.36.30" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=0.36.30" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=0.36.30" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="石門・心晴校園">
@@ -122,10 +122,16 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 .bug-note,.bug-tip{margin:8px 0 14px;font-size:var(--fs-sm);line-height:1.5;color:#43594d}
 .bug-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
 .bug-body.no-shot{grid-template-columns:1fr}
-#bugShot{display:block;width:auto;height:auto;max-width:100%;max-height:46vh;margin:auto;border:3px solid var(--ink);border-radius:10px;cursor:crosshair;touch-action:manipulation}
-#bugBox.review #bugShot{cursor:default}
+#bugShot{display:block;width:auto;height:auto;max-width:100%;max-height:46vh;margin:auto;border:3px solid var(--ink);border-radius:10px;cursor:crosshair;touch-action:none}
+#bugBox.review #bugShot{cursor:default;touch-action:pan-y}
 .bug-tip{margin:8px 0;text-align:center}
-#bugTools{display:flex;justify-content:center;gap:6px}
+#bugTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bugTools #bugClear{grid-column:span 2}
+#bugLog{margin-top:10px;border-block:1px dashed #baae89;font-size:var(--fs-sm);color:#265a50}
+#bugLog summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:700}
+#bugLog ol{padding:0;list-style:none;margin:0}
+#bugLog li{padding:8px;border-left:4px solid #c69a45;background:#fffaf0;margin:6px 0;overflow-wrap:anywhere}
+#bugForget{min-height:44px;padding:7px 14px;background:white;border-color:#baae89;margin:4px 0 10px}
 #bugTools button{padding:6px 10px;min-height:44px;border:2px solid #b8ab88;background:#fff;border-radius:10px;font-size:var(--fs-sm)}
 #bugTools button[aria-pressed=true]{background:#205d50;border-color:#205d50;color:#fff}
 #bugTools button:disabled{opacity:.6;cursor:default}
@@ -150,7 +156,7 @@ kbd{display:inline-block;margin-right:4px;min-width:2em;padding:3px 8px;border-r
 #bugCancel{background:white;color:var(--ink);border-color:#d6c99f}
 @media(max-width:740px) and (orientation:portrait),(max-width:549px){
  .bug-body{grid-template-columns:minmax(0,1fr);gap:14px}
- #bugShot{max-height:26vh}
+ #bugShot{max-height:48vh}
  #bugKinds label{padding:5px;gap:5px;min-height:49px}
  #bugKinds svg{width:24px;height:24px}
 }
@@ -555,7 +561,7 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <svg class="walk" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="leg" fill="#fff" d="M2 13h3v4H2zm5 0h3v4H7z"/><path fill="#24aa82" d="M2 11h8v4H2z"/><path fill="#ffcf48" d="M2 7h8v5H2z"/><path fill="#ffdaad" d="M2 2h9v5H2zM0 9h2v3H0zm10-1h2v3h-2z"/><path fill="#302d35" d="M2 0h7v1h2v2H4v3H1V1h1zm6 4h1v1H8z"/><path fill="#f27c50" d="M0 7h3v4H0z"/></svg>
 </div></template>
 <main id="landing"><div id="snowfall" aria-hidden="true"></div><div class="stage">
-<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.29" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
+<header class="topbar"><div class="brand"><img src="favicon.svg?v=0.36.30" alt="" width="40" height="40"><div><b>石門・心晴校園</b>石門國小資訊組 3D 校園遊戲</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" id="xmas-toggle" class="xmas-toggle">🎄 聖誕風格：關</button><span class="pill">電腦・手機・平板都能玩</span></div></header>
 <section class="hero">
 <div class="copy">
 <div class="eyebrow">桃園市龍潭區石門國民小學</div>
@@ -607,14 +613,14 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 </div>
 <footer class="site-footer">
 <div class="footer-inner">
-<div class="footer-brand"><img src="favicon.svg?v=0.36.29" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
+<div class="footer-brand"><img src="favicon.svg?v=0.36.30" alt="" width="48" height="48"><div><strong>石門・心晴校園</strong><span>走進石門，認識自己</span></div></div>
 <ul class="footer-points">
 <li><span class="fp-icon" aria-hidden="true">💾</span><div><b>進度存在這台裝置</b>挑戰與任務保存在目前瀏覽器，清除網站資料後會重設；學校只統計匿名的使用人次與去過的景點，不記錄姓名或帳號；心晴任務的「交給老師」是學生自己填寫班級座號，只送到老師的成績表</div></li>
 <li><span class="fp-icon" aria-hidden="true">⛅</span><div><b>龍潭即時天氣</b>資料來源：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></div></li>
 <li><span class="fp-icon" aria-hidden="true">⚡</span><div><b>第二次開更快</b>遊戲檔案會存在這台裝置，更新時只下載改過的部分</div></li>
 </ul>
 </div>
-<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.29</span></div>
+<div class="footer-bottom"><p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by <a class="site-credit__author" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">阿凱老師</a>・桃園市龍潭區石門國民小學</p><span class="pill">校園探索原型 0.36.30</span></div>
 </footer>
 <div id="countdown" class="hidden" aria-hidden="true"><div class="cd-dial" id="cdDial"><i class="cd-ring"></i><div class="cd-window" id="cdDigits"></div><span class="cd-pct" id="cdPct">0%</span><video id="cdVideo" src="countdown-v0315.mp4" muted playsinline preload="none"></video></div><p class="cd-title" id="cdTitle">校園準備中</p><p class="cd-line" id="cdLine"></p><p id="trailTip"></p><p class="cd-note"><span>第一次約需 10～20 秒，之後再開會快很多</span><span class="cd-late">快好了，再等一下…</span></p></div>
 </main>
@@ -687,12 +693,17 @@ return {state:()=>on()?'1':'0',remember,paint,period};
 <h2><span id="bugStep">1 / 2</span><span id="bugTitle">回報問題給老師</span></h2>
 <p class="bug-note" id="bugNote">請別寫姓名或個人資料，只有按「送出給老師」才會分享畫面、校園位置和裝置資訊</p>
 <div class="bug-body" id="bugBody"><div id="bugPhoto">
-<canvas id="bugShot" tabindex="0" aria-describedby="bugTip" aria-label="剛才的遊戲畫面，可用方向鍵移動標記"></canvas>
+<canvas id="bugShot" tabindex="0" aria-describedby="bugTip" aria-label="剛才的遊戲畫面，空白鍵新增標記，方向鍵微調，加減鍵縮放"></canvas>
 <p class="bug-tip" id="bugTip">點一下圖片，標出問題位置</p>
-<div id="bugTools" role="group" aria-label="標記工具"><button type="button" id="bugCircle" aria-pressed="true">◯ 圈選</button><button type="button" id="bugArrow" aria-pressed="false">↗ 箭頭</button><button type="button" id="bugClear">清除標記</button></div></div>
+<div id="bugTools" role="group" aria-label="標記工具"><button type="button" id="bugCircle" aria-pressed="true">◯ 圈選</button><button type="button" id="bugArrow" aria-pressed="false">↗ 箭頭</button><button type="button" id="bugMask" aria-pressed="false">■ 遮蓋</button>
+<button type="button" id="bugZoomOut" aria-label="縮小截圖">− 縮小</button><button type="button" id="bugReset" aria-label="還原完整截圖">100%</button><button type="button" id="bugZoomIn" aria-label="放大截圖">＋ 放大</button>
+<button type="button" id="bugUndo">復原</button><button type="button" id="bugClear">清除全部標記與遮蓋</button></div></div>
 <div id="bugReview" class="hidden"><strong id="bugCategory"></strong><p id="bugSummary"></p><div id="bugLocation"></div></div>
 <div id="bugEdit"><fieldset id="bugKinds"><legend>發生什麼事？（選一個）</legend><label><input type="radio" name="bugKind" value="卡住出不來"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18M20 3v18M8 6l4 4 4-4M8 18l4-4 4 4"/></svg><span>卡住出不來</span></label><label><input type="radio" name="bugKind" value="穿過牆或東西"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M17 7l5 5-5 5"/></svg><span>穿過牆或東西</span></label><label><input type="radio" name="bugKind" value="畫面怪怪的"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM3 17l6-6 4 4 3-3 6 6M16 8h1"/></svg><span>畫面怪怪的</span></label><label><input type="radio" name="bugKind" value="按鈕或文字有問題"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v12h-4M7 15H3V3M9 9l2 12 3-4 5 4 2-2-5-5 4-2z"/></svg><span>按鈕或文字有問題</span></label><label><input type="radio" name="bugKind" value="很慢或會停住"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14M5 21h14M7 3v5l10 8v5M17 3v5L7 16v5"/></svg><span>很慢或會停住</span></label><label><input type="radio" name="bugKind" value="其他"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a7 6 0 1 1 10 5q-3 1-3 3M12 20v1"/></svg><span>其他</span></label></fieldset>
 <textarea id="bugWords" maxlength="200" rows="2" placeholder="想多說一點可以寫在這裡（不寫也可以）" aria-label="想多說一點"></textarea>
+<details id="bugLog" class="hidden"><summary>這台裝置的回報紀錄</summary>
+<p>只列最近 8 筆成功送出的紀錄，不代表老師已處理，換同學時清除</p>
+<ol id="bugList"></ol><button type="button" id="bugForget">清除此機紀錄</button></details>
 </div></div></div>
 <div class="bug-foot"><p id="bugMsg" role="status"></p>
 <div class="sel-actions"><button type="submit" id="bugSend">預覽回報</button><button type="button" class="secondary" id="bugCancel">取消</button></div></div>
@@ -915,63 +926,169 @@ const version=((document.querySelector('.footer-bottom .pill')||{}).textContent|
 const get=name=>document.getElementById(name);
 const layer=get('bugform'),form=get('bugBox'),msg=get('bugMsg'),send=get('bugSend'),shot=get('bugShot'),words=get('bugWords'),tip=get('bugTip');
 const cancel=get('bugCancel'),scroll=get('bugScroll'),clear=get('bugClear');
-let review=false,arrow=false;
+let review=false;
 const stage=confirming=>{
- review=confirming;
+ review=confirming;resetView();
  form.classList.toggle('review',review);get('bugEdit').classList.toggle('hidden',review);
  get('bugReview').classList.toggle('hidden',!review);get('bugTools').classList.toggle('hidden',review);
  get('bugStep').textContent=review?'2 / 2':'1 / 2';
  get('bugTitle').textContent=review?'送出前看一看':'回報問題給老師';
- get('bugNote').textContent=review?'確認沒有姓名或個人資料，按「回去修改」可以再調整':'請別寫姓名或個人資料，只有按「送出給老師」才會分享畫面、校園位置和裝置資訊';
+ get('bugNote').textContent=review?'請檢查圖片與說明沒有姓名或個資，按「回去修改」可用遮蓋工具':'請別寫姓名或個人資料，只有按「送出給老師」才會分享畫面、校園位置和裝置資訊';
  send.textContent=review?'送出給老師':'預覽回報';
  cancel.textContent=review?'回去修改':'取消';
  shot.tabIndex=review?-1:0;
  scroll.scrollTop=0;say('');draw();form.focus({preventScroll:true});
 };
 const WAIT=20000,LATE=45000; // ms: between two reports from one device; how long a slow school network may take
-let info=null,answer=null,id='',busy=false,picture=null,ring=null,sentAt=-WAIT;
+let info=null,answer=null,id='',busy=false,picture=null,sentAt=-WAIT;
 const say=(text,ok)=>{msg.textContent=text;msg.classList.toggle('ok',!!ok)};
 const close=result=>{
- layer.classList.add('hidden');const done=answer;answer=null;info=null;picture=null;ring=null;busy=false;send.disabled=false;
+ layer.classList.add('hidden');const done=answer;answer=null;info=null;picture=null;marks=[];resetView();busy=false;send.disabled=false;
  form.reset();shot.width=1;get('bugSummary').textContent='';get('bugLocation').textContent='';
  const canvas=get('canvas');if(canvas)canvas.focus();
  if(done)done(result);
 };
-const draw=()=>{
- clear.disabled=!ring;
- tip.textContent=review?(ring?'已標記問題位置':'遊戲畫面'):(ring?'再點一下可換位置':'點一下圖片，標出問題位置');
- if(!picture)return;
- const pen=shot.getContext('2d');pen.drawImage(picture,0,0,shot.width,shot.height);
- if(!ring)return;
- const size=Math.min(shot.width,shot.height)*.09;
- pen.save();pen.translate(ring.x,ring.y);pen.lineCap='round';pen.lineJoin='round';
- if(arrow)pen.scale(ring.x<shot.width/2?-1:1,ring.y>shot.height/2?-1:1);
+// 標記一律使用原圖座標，放大與平移只改編輯視窗，預覽與送出都回到完整畫面
+const points=new Map(),clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+let scale=1,ox=0,oy=0,gesture=null,preview=null,mode='Circle',marks=[];
+const revealShot=()=>{if(picture)shot.scrollIntoView({block:"nearest"})};
+const resetView=()=>{scale=1;ox=oy=0;points.clear();gesture=null;preview=null};
+const center=()=>({x:shot.width/2,y:shot.height/2});
+const original=p=>({x:clamp(ox+p.x/scale,0,shot.width),y:clamp(oy+p.y/scale,0,shot.height)});
+const frame=(z,anchor,p)=>{
+ scale=clamp(z,1,5);
+ ox=clamp(anchor.x-p.x/scale,0,shot.width*(1-1/scale));
+ oy=clamp(anchor.y-p.y/scale,0,shot.height*(1-1/scale));
+ draw()
+};
+const markSize=()=>Math.min(shot.width,shot.height)*.075;
+const paint=(pen,m)=>{
+ const size=markSize();
+ if(m.mode==='Mask'){
+  pen.fillStyle='#112838';pen.fillRect(m.x,m.y,m.w,m.h);return
+ }
+ const arrow=m.mode==='Arrow';
+ pen.save();pen.translate(m.x,m.y);pen.lineCap='round';pen.lineJoin='round';
+ if(arrow)pen.scale(m.x<shot.width/2?-1:1,m.y>shot.height/2?-1:1);
  for(const [color,width] of [['#fff',size*.3],['#d52231',size*.17]]){
   pen.beginPath();
   if(arrow){pen.moveTo(-size*1.6,size*1.6);pen.lineTo(0,0);pen.lineTo(-size,0);pen.moveTo(0,0);pen.lineTo(0,size)}
   else pen.arc(0,0,size,0,Math.PI*2);
   pen.strokeStyle=color;pen.lineWidth=width;pen.stroke()
  }
- pen.restore();
+ pen.restore()
 };
-const tool=useArrow=>{
- arrow=useArrow;get('bugCircle').setAttribute('aria-pressed',String(!arrow));get('bugArrow').setAttribute('aria-pressed',String(arrow));draw();
+const draw=()=>{
+ clear.disabled=get('bugUndo').disabled=!marks.length;
+ get('bugReset').textContent=Math.round(scale*100)+'%';
+ get('bugZoomIn').disabled=scale>=5;
+ get('bugZoomOut').disabled=scale<=1;
+ const masks=marks.filter(m=>m.mode==='Mask').length;
+ const counts='標記 '+(marks.length-masks)+' 處 · 遮蓋 '+masks+' 處';
+ tip.textContent=review?counts:(mode==='Mask'?'拖出方框蓋住個資，放大時用雙指移動':'點圖標記，雙指或滾輪放大，拖曳移動')+'｜'+counts;
+ if(!picture)return;
+ const pen=shot.getContext('2d');
+ pen.save();pen.scale(scale,scale);pen.translate(-ox,-oy);
+ pen.drawImage(picture,0,0,shot.width,shot.height);
+ for(const m of marks)paint(pen,m);
+ if(preview)paint(pen,preview);
+ pen.restore()
 };
-get('bugCircle').onclick=()=>tool(false);get('bugArrow').onclick=()=>tool(true);
-clear.onclick=()=>{ring=null;draw()};
-const mark=(x,y)=>{ring={x:Math.max(0,Math.min(x,shot.width)),y:Math.max(0,Math.min(y,shot.height))};draw()};
-shot.onclick=event=>{
+for(const name of ['Circle','Arrow','Mask'])get('bug'+name).onclick=()=>{
+ mode=name;revealShot();
+ for(const opt of ['Circle','Arrow','Mask'])get('bug'+opt).setAttribute('aria-pressed',String(opt===name));
+ draw()
+};
+clear.onclick=()=>{marks=[];draw()};
+get('bugUndo').onclick=()=>{marks.pop();draw()};
+get('bugZoomIn').onclick=()=>{frame(scale+1,original(center()),center());revealShot()};
+get('bugZoomOut').onclick=()=>{frame(scale-1,original(center()),center());revealShot()};
+get('bugReset').onclick=()=>{resetView();draw()};
+const add=m=>{
+ if(marks.length>=32){say('最多標記 32 處，請先復原一筆');return}
+ marks.push(m);say('');draw()
+};
+const mark=p=>mode==='Mask'?{mode,x:p.x-markSize()*1.5,y:p.y-markSize()*.6,w:markSize()*3,h:markSize()*1.2}:{mode,...p};
+const point=e=>{
+ const rect=shot.getBoundingClientRect();
+ return {x:(e.clientX-rect.left-shot.clientLeft)*shot.width/shot.clientWidth,y:(e.clientY-rect.top-shot.clientTop)*shot.height/shot.clientHeight}
+};
+const pair=()=>{
+ const [a,b]=points.values();
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))}
+};
+shot.addEventListener('wheel',e=>{
+ if(!picture||busy||review||points.size||!e.deltaY)return;
+ if(e.deltaY>0&&scale===1)return;
+ e.preventDefault();const p=point(e);frame(scale-Math.sign(e.deltaY)*.5,original(p),p)
+},{passive:false});
+shot.onpointerdown=e=>{
+ if(!picture||busy||review||e.button!==0||points.size>=2)return;
+ shot.setPointerCapture(e.pointerId);points.set(e.pointerId,point(e));
+ if(points.size===2){
+  const p=pair();gesture={anchor:original(p),zoom:scale/p.d};preview=null;draw()
+ }else gesture={anchor:original(point(e)),startX:e.clientX,startY:e.clientY}
+};
+shot.onpointermove=e=>{
+ if(!points.has(e.pointerId)||!gesture)return;
+ const p=point(e);points.set(e.pointerId,p);
+ if(points.size===2){const mid=pair();frame(mid.d*gesture.zoom,gesture.anchor,mid);return}
+ if(!gesture.drag&&Math.hypot(e.clientX-gesture.startX,e.clientY-gesture.startY)<5)return;
+ gesture.drag=true;
+ const a=gesture.anchor,b=original(p);
+ if(mode==='Mask'){
+  preview={mode,x:Math.min(a.x,b.x)-2,y:Math.min(a.y,b.y)-2,w:Math.abs(a.x-b.x)+4,h:Math.abs(a.y-b.y)+4};
+  draw()
+ }else if(scale>1)frame(scale,a,p);
+ else{preview=mark(b);draw()}
+};
+shot.onpointerup=e=>{
+ if(!points.has(e.pointerId))return;
+ points.delete(e.pointerId);
+ if(gesture&&!gesture.zoom){
+  if(preview)add(preview);
+  else if(!gesture.drag)add(mark(original(point(e))))
+ }
+ gesture=preview=null;draw()
+};
+shot.onlostpointercapture=shot.onpointercancel=e=>{
+ if(points.delete(e.pointerId)){gesture=preview=null;draw()}
+};
+shot.onkeydown=e=>{
  if(!picture||busy||review)return;
- const box=shot.getBoundingClientRect(),edge=shot.clientLeft;
- mark((event.clientX-box.left-edge)*shot.width/shot.clientWidth,(event.clientY-box.top-edge)*shot.height/shot.clientHeight);
-};
-shot.onkeydown=event=>{
- if(!picture||busy||review)return;
- const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[event.key];
+ if(['+','=','-','0'].includes(e.key)){e.preventDefault();get(e.key==='0'?'bugReset':e.key==='-'?'bugZoomOut':'bugZoomIn').click();return}
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();add(mark(original(center())));return}
+ const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];
  if(!dir)return;
- event.preventDefault();
- const at=ring||{x:shot.width/2,y:shot.height/2};
- mark(at.x+dir[0]*shot.width/40,at.y+dir[1]*shot.height/40);
+ e.preventDefault();
+ if(!marks.length)add(mark(original(center())));
+ const at=marks[marks.length-1];
+ at.x=clamp(at.x+dir[0]*shot.width/40/scale,0,shot.width-(at.w||0));
+ at.y=clamp(at.y+dir[1]*shot.height/40/scale,0,shot.height-(at.h||0));
+ frame(scale,{x:at.x+(at.w||0)/2,y:at.y+(at.h||0)/2},center())
+};
+// 此機僅記送出時間、類別與附圖狀態，不留文字、位置、圖片、識別碼
+const logKey='shimen.campus.report.log.v1';
+let receipts=[];
+try{
+ const kinds=[...form.querySelectorAll('[name=bugKind]')].map(el=>el.value);
+ receipts=JSON.parse(localStorage.getItem(logKey)||'[]').filter(r=>r&&Number.isFinite(r.time)&&kinds.includes(r.kind)).slice(0,8)
+}catch{}
+const renderLog=()=>{
+ const list=get('bugList');list.replaceChildren();
+ for(const item of receipts){
+  const li=document.createElement('li');
+  li.textContent=new Date(item.time).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+item.kind+(item.photo?' · 有附圖':' · 純文字');
+  list.append(li)
+ }
+ get('bugLog').classList.toggle('hidden',!receipts.length);
+ get('bugLog').open=false
+};
+window.campusClearReports=()=>{receipts=[];try{localStorage.removeItem(logKey)}catch{}renderLog()};
+get('bugForget').onclick=window.campusClearReports;
+const remember=(kind,photo)=>{
+ receipts=[{time:Date.now(),kind,photo},...receipts].slice(0,8);
+ try{localStorage.setItem(logKey,JSON.stringify(receipts))}catch{}
 };
 cancel.onclick=()=>{if(!busy){if(review)stage(false);else close('')}};
 // Keep the keyboard inside the report so movement shortcuts never reach the campus.
@@ -979,7 +1096,7 @@ for(const kind of ['keydown','keyup','keypress'])form.addEventListener(kind,even
  event.stopPropagation();if(kind!=='keydown')return;
  if(event.key==='Escape'){event.preventDefault();cancel.click()}
  if(event.key==='Tab'){
-  const items=[...form.querySelectorAll('button:enabled,textarea,input:checked,#bugShot[tabindex="0"],#bugKinds:not(:has(:checked)) label:first-of-type input')].filter(e=>e.getClientRects().length);
+  const items=[...form.querySelectorAll('button:enabled,summary,textarea,input:checked,#bugShot[tabindex="0"],#bugKinds:not(:has(:checked)) label:first-of-type input')].filter(e=>e.getClientRects().length);
   const first=items[0],last=items[items.length-1];
   if(!first){event.preventDefault();return}
   if(event.shiftKey&&(event.target===first||event.target===form)){event.preventDefault();last.focus()}
@@ -1000,6 +1117,7 @@ form.onsubmit=event=>{
  if(busy||!info)return;
  const picked=form.querySelector('input[name=bugKind]:checked');
  if(!picked){say('請先選一個「發生什麼事」');get('bugKinds').scrollIntoView({block:'nearest'});return}
+ if(info.image&&!picture){say('截圖準備中，請稍候');return}
  if(!review){
   get('bugCategory').textContent=picked.value;
   get('bugSummary').textContent=words.value.trim()||'沒有補充說明';
@@ -1009,30 +1127,30 @@ form.onsubmit=event=>{
  const left=Math.ceil((WAIT-(performance.now()-sentAt))/1000);
  if(left>0){say('剛剛才送過一張，請等 '+left+' 秒再送');return}
  let image=info.image||'';
- if(ring)try{
+ if(marks.length)try{
   for(const quality of [.72,.55,.35,.2]){
    image=shot.toDataURL('image/jpeg',quality).split(',')[1];
    if(image&&image.length<=420000)break
   }
   if(!image||image.length>420000)throw Error()
- }catch(error){say('標記圖太大，請回去清除標記再試一次');return}
+ }catch(error){say('圖片處理失敗，請稍後再試，保留遮蓋保護個資');return}
  setBusy(true);say('送出中，請等一下…',true);
  const body={action:'bug_report',id,version,test,kind:picked.value,note:words.value,place:info.place,spot:info.spot,state:info.state,
-  device:device(),browser:navigator.userAgent+' '+location.search,errors:window.campusErrors.join('｜'),image};
+  device:device(),browser:navigator.userAgent,errors:window.campusErrors.join('｜'),image};
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),LATE);
  fetch(url,{method:'POST',body:JSON.stringify(body),signal:stop.signal}).then(r=>r.json()).then(res=>{
   clearTimeout(timer);
-  if(res&&res.ok){sentAt=performance.now();msg.classList.add('received');say(res.picture===false&&image?'✓ 已送出文字，截圖未儲存':'✓ 謝謝你，老師收到了！',true);setTimeout(()=>close('sent:'+picked.value),1200);return}
+  if(res&&res.ok){remember(picked.value,!!image&&res.picture!==false);sentAt=performance.now();msg.classList.add('received');say(res.picture===false&&image?'✓ 已送出文字，截圖未儲存':'✓ 謝謝你，老師收到了！',true);setTimeout(()=>close('sent:'+picked.value),1200);return}
   setBusy(false);say((res&&res.message)||'沒有送成功，請再按一次「送出給老師」');
  }).catch(()=>{clearTimeout(timer);setBusy(false);say('網路好像不穩，請再按一次「送出給老師」')});
 };
 return (json,callback)=>{
  if(window.campusProjectGuard?.(callback))return;
  try{info=JSON.parse(json)}catch(error){info={}}
- answer=callback;busy=false;send.disabled=false;ring=null;picture=null;say('');
+ answer=callback;busy=false;send.disabled=false;marks=[];picture=null;say('');renderLog();
  // One code per report: a retry after a lost answer is written once (backend/gas/BugReport.gs).
  id=Math.random().toString(36).slice(2,10).padEnd(8,'0')+Math.random().toString(36).slice(2,6);
- form.reset();setBusy(false);msg.classList.remove('received');tool(false);
+ form.reset();setBusy(false);msg.classList.remove('received');get('bugCircle').click();
  get('bugPhoto').classList.toggle('hidden',!info.image);
  get('bugBody').classList.toggle('no-shot',!info.image);
  layer.classList.remove('hidden');stage(false);
@@ -1287,7 +1405,7 @@ document.getElementById('canvas').addEventListener('webglcontextlost',event=>{
  else{text.textContent='3D 畫面又中斷了，這台平板的記憶體可能不夠用。請先關掉 Safari 其他分頁和背景 App，再按「重新載入」；如果還是不行，請改用電腦或較新的平板。';button.classList.remove('hidden')}
 },true);
 document.getElementById('lostReload').onclick=()=>location.reload();
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13284032,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13356304,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const exe=config.executable,pack=config.mainPack||exe+'.pck';
 // 方塊包: the block world's cubes are their own file (scripts/block_pack.gd). New visitors start in the block world, so
 // only a visitor whose last look was realistic skips it; if the guess is wrong the campus fetches it itself.
