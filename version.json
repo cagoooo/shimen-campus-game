@@ -225,8 +225,8 @@
                                                     "sha256":  "a1f9f05a21ef097950ee2c223a83ec16cc8277c18959fd88f1f1b4d7c4ea1f48"
                                                 },
                   "index.html":  {
-                                     "bytes":  167947,
-                                     "sha256":  "40b04bbc6eb17824bdf2daff6f79b5beaaebfc11402631b4c4148436f96849c9"
+                                     "bytes":  167948,
+                                     "sha256":  "073afc9231c7f1b66bddd86822f82655aac5a9208c51158150293b190bd06525"
                                  },
                   "index.wasm":  {
                                      "sha256":  "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",

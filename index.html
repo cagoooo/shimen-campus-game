@@ -1891,7 +1891,7 @@ let saved={};
 try{saved=JSON.parse(localStorage.getItem('shimen.focus19'))||{}}catch{}
 const progress=id=>saved.progress?.[id]||{};
 packs.slice(0,12).forEach((p,i)=>{
- const [id,name,grade,minutes,stars]=p,n=String(i+1).padStart(2,'0'),pct=Math.min(100,Math.max(0,Number(progress(id).percent)||0));
+ const [id,name,,grade,minutes,stars]=p,n=String(i+1).padStart(2,'0'),pct=Math.min(100,Math.max(0,Number(progress(id).percent)||0));
  const card=document.createElement('button');card.dataset.pack=id;card.className='pack19';
  card.innerHTML=`<span class="art19" style="background:${p[7]}">${art(p)}<span class="num19">${n}</span></span><span class="info19"><strong>${name}</strong><small>${grade}年級 · 約 ${minutes} 分鐘<b aria-label="難度 ${stars} 星">${'★'.repeat(stars)}</b></small><span class="track19" role="img" aria-label="進度 ${pct}%"><i style="width:${pct}%"></i></span></span>`;
  grid.append(card);
